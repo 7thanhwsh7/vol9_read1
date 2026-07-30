@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>G.EDU — IELTS Reading Test Vol.9 Test 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   G.EDU — IELTS READING TEST — UX/UI TEMPLATE
+   ------------------------------------------------------------
+   Cách dùng: phần nội dung đề (passages, questions, đáp án) do
+   AI Studio xử lý và chèn vào các vùng [PLACEHOLDER]. File này
+   chịu trách nhiệm toàn bộ khung UX/UI + logic vận hành.
+   ============================================================ */
+
+:root{
+  --navy: #1a1208;
+  --navy-deep: #0f0a05;
+  --gold: #D4AF37;
+  --gold-soft: #e8cf7a;
+  --cream: #fdfcfb;
+  --ink: #2d3436;
+  --ink-soft: #6b6560;
+  --line: #e8e2d8;
+  --flag: #e17055;
+  --danger: #c0392b;
+  --success: #2e7d4f;
+
+  --hl-yellow: #fff176;
+  --hl-green: #a5d6a7;
+  --hl-blue: #90caf9;
+  --hl-pink: #f48fb1;
+
+  --sidebar-w: 280px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  overflow:hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection{ background: var(--gold-soft); color: var(--navy); }
+button{ font-family: inherit; cursor:pointer; border:none; background:none; }
+input, select, textarea{ font-family: inherit; }
+::-webkit-scrollbar{ width:9px; height:9px; }
+::-webkit-scrollbar-track{ background: transparent; }
+::-webkit-scrollbar-thumb{ background: #c9c0ad; border-radius:10px; }
+::-webkit-scrollbar-thumb:hover{ background: var(--gold); }
+
+.screen{ display:none; width:100%; height:100%; }
+.screen.active{ display:flex; }
+
+/* ============================================================
+   1. LOGIN SCREEN
+   ============================================================ */
+#screen-login{
+  align-items:center; justify-content:center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(212,175,55,0.06), transparent 45%),
+    var(--navy-deep);
+  position:relative;
+}
+#screen-login::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events:none;
+}
+.login-card{
+  position:relative;
+  width:min(440px, 92vw);
+  background: var(--cream);
+  border-radius:18px;
+  padding:44px 40px 36px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  text-align:center;
+  animation: cardIn .6s cubic-bezier(.22,1,.36,1);
+}
+@keyframes cardIn{ from{ opacity:0; transform:translateY(18px) scale(.98);} to{opacity:1; transform:none;} }
+.login-logo{
+  font-family: var(--font-display);
+  font-weight:700; font-size:30px; letter-spacing:2px;
+  color: var(--navy); margin-bottom:2px;
+}
+.login-logo span{ color: var(--gold); }
+.login-sub{
+  font-size:12.5px; letter-spacing:3px; text-transform:uppercase;
+  color: var(--ink-soft); margin-bottom:6px; font-weight:600;
+}
+.login-test-name{
+  font-family: var(--font-display);
+  font-size:17px; color: var(--gold); font-style:italic; margin-bottom:26px;
+}
+.login-divider{
+  width:46px; height:2px; background:var(--gold); margin:0 auto 26px; border-radius:2px;
+}
+.login-field{ text-align:left; margin-bottom:16px; }
+.login-field label{
+  display:block; font-size:11.5px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; color: var(--ink-soft); margin-bottom:7px;
+}
+.login-field input{
+  width:100%; padding:13px 14px; border:1.5px solid var(--line); border-radius:9px;
+  font-size:15px; font-weight:600; letter-spacing:0.5px; color:var(--navy);
+  background:#fff; transition: border-color .2s, box-shadow .2s;
+  text-transform:uppercase;
+}
+.login-field input::placeholder{ text-transform:none; font-weight:400; color:#b6afa2; font-size:13px; }
+.login-field input:focus{ outline:none; border-color: var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.18); }
+.login-note{
+  font-size:12px; line-height:1.6; color: var(--ink-soft); background:#f6f2e9;
+  border-radius:9px; padding:12px 13px; margin: 18px 0 22px; text-align:left;
+  border-left:3px solid var(--gold);
+}
+.login-btn{
+  width:100%; padding:14px; border-radius:9px; background: var(--navy);
+  color: var(--gold); font-weight:700; font-size:14.5px; letter-spacing:1.5px;
+  text-transform:uppercase; transition: transform .15s, box-shadow .15s, background .2s;
+}
+.login-btn:hover{ background: var(--navy-deep); box-shadow:0 8px 22px rgba(0,0,0,0.25); transform:translateY(-1px); }
+.login-btn:active{ transform:translateY(0); }
+.login-error{
+  display:none; color: var(--danger); font-size:12.5px; font-weight:600;
+  margin-top:12px; text-align:left;
+}
+
+/* ============================================================
+   2. EXAM SCREEN — LAYOUT (TOP BAR + 2 PANELS)
+   ============================================================ */
+#screen-exam{ display:none; height:100%; width:100%; }
+#screen-exam.active{ display:flex; }
+
+.exam-shell{
+  display:flex; flex-direction:column; width:100%; height:100%;
+}
+
+/* ---- Top Bar ---- */
+.topbar{
+  background: var(--navy); color:#fff; flex-shrink:0;
+  display:flex; align-items:center; gap:0;
+  height:52px; border-bottom:2px solid rgba(212,175,55,0.3);
+  padding:0; overflow:hidden;
+}
+.tb-brand{
+  display:flex; align-items:center; gap:10px;
+  padding:0 16px; border-right:1px solid rgba(255,255,255,0.1);
+  flex-shrink:0; height:100%;
+}
+.tb-brand-logo{
+  font-family: var(--font-display); font-weight:700; font-size:17px;
+  color: var(--gold); letter-spacing:1.5px; line-height:1;
+}
+.tb-brand-sub{
+  font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase;
+  color:rgba(255,255,255,0.4); margin-top:3px;
+}
+.tb-student{
+  padding:0 14px; border-right:1px solid rgba(255,255,255,0.1);
+  font-size:11.5px; color:rgba(255,255,255,0.7); flex-shrink:0;
+  white-space:nowrap; height:100%; display:flex; align-items:center; gap:4px;
+}
+.tb-student b{ color:#fff; font-weight:600; }
+
+/* Question Map nằm ngang inline */
+.tb-qmap-wrap{
+  flex:1; padding:0 12px; height:100%; display:flex; align-items:center; gap:10px;
+  overflow:hidden; min-width:0;
+}
+.tb-qmap-label{
+  font-size:9px; letter-spacing:1px; text-transform:uppercase;
+  color:rgba(255,255,255,0.35); white-space:nowrap; flex-shrink:0;
+}
+.qmap{
+  display:flex; flex-wrap:nowrap; gap:3px; overflow-x:auto; flex:1;
+  scrollbar-width:none; /* Firefox */
+}
+.qmap::-webkit-scrollbar{ display:none; }
+.qmap-cell{
+  flex-shrink:0; width:24px; height:24px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:4px; border:1px solid rgba(255,255,255,0.18);
+  font-size:9.5px; font-weight:600; color:rgba(255,255,255,0.5);
+  background:rgba(255,255,255,0.03); transition: all .12s; cursor:pointer;
+}
+.qmap-cell:hover{ border-color: var(--gold); color:#fff; }
+.qmap-cell.answered{ background: var(--gold); border-color:var(--gold); color: var(--navy); }
+.qmap-cell.flagged{ border-color: var(--flag); color: var(--flag); }
+.qmap-cell.answered.flagged{ background: var(--gold); border-color: var(--flag); color: var(--navy); position:relative; }
+.qmap-cell.answered.flagged::after{
+  content:""; position:absolute; top:-2px; right:-2px; width:5px; height:5px;
+  border-radius:50%; background: var(--flag); border:1px solid var(--navy);
+}
+.qmap-cell.current{ outline:2px solid #fff; outline-offset:1px; }
+.tb-map-progress{
+  font-size:10px; font-weight:700; color:rgba(255,255,255,0.5); white-space:nowrap; flex-shrink:0;
+}
+
+/* Timer + Actions */
+.tb-timer-wrap{
+  padding:0 14px; border-left:1px solid rgba(255,255,255,0.1);
+  border-right:1px solid rgba(255,255,255,0.1);
+  height:100%; display:flex; align-items:center; gap:6px; flex-shrink:0;
+}
+.tb-timer-label{ font-size:9px; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.4); }
+.sb-timer{
+  font-family: var(--font-display); font-weight:700; font-size:20px; color:#fff;
+  font-variant-numeric: tabular-nums; line-height:1; letter-spacing:1px;
+}
+.sb-timer.warn{ color: var(--flag); animation: pulseWarn 1s infinite; }
+@keyframes pulseWarn{ 0%,100%{opacity:1;} 50%{opacity:.55;} }
+
+.tb-actions{
+  display:flex; align-items:center; gap:8px; padding:0 14px; height:100%; flex-shrink:0;
+}
+.sb-btn{
+  height:32px; padding:0 12px; border-radius:7px; font-size:11px; font-weight:700;
+  letter-spacing:0.8px; text-transform:uppercase; transition: all .15s;
+  white-space:nowrap; display:flex; align-items:center; gap:5px;
+}
+.sb-btn-flag{
+  background:transparent; border:1.5px solid var(--flag); color: var(--flag);
+}
+.sb-btn-flag:hover{ background: rgba(225,112,85,0.15); }
+.sb-btn-submit{
+  background: transparent; border:1.5px solid var(--gold); color: var(--gold);
+}
+.sb-btn-submit:hover{ background: var(--gold); color: var(--navy); }
+
+/* ---- Main exam area ---- */
+.exam-main{ flex:1; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+
+.tabs-bar{
+  display:flex; gap:4px; padding:0 18px; background:#fff; border-bottom:2px solid var(--navy);
+  flex-shrink:0;
+}
+.tab-btn{
+  padding:13px 22px; font-size:13.5px; font-weight:600; color: var(--ink-soft);
+  border-radius:8px 8px 0 0; transition:all .15s; position:relative; top:1px;
+}
+.tab-btn:hover{ color: var(--navy); background:#f6f2e9; }
+.tab-btn.active{ color: var(--navy); background: var(--cream); border:2px solid var(--navy); border-bottom:2px solid var(--cream); }
+
+.split-container{
+  flex:1; display:flex; min-height:0; position:relative;
+  user-select:text;
+}
+.split-container.locked-select{ user-select:none; }
+
+.panel{
+  height:100%; overflow-y:auto; background:#fff;
+}
+.panel-left{ width:50%; padding:34px 38px; border-right:1px solid var(--line); }
+.panel-right{ width:50%; padding:34px 38px; background: var(--cream); }
+
+.resizer{
+  width:7px; cursor:col-resize; background: var(--line); flex-shrink:0;
+  transition: background .15s; position:relative;
+}
+.resizer:hover, .resizer.active{ background: var(--gold); }
+.resizer::after{
+  content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:3px; height:34px; border-radius:3px; background:rgba(0,0,0,0.15);
+}
+
+.passage-title{
+  font-family: var(--font-display); font-weight:700; font-size:21px; color: var(--navy);
+  margin-bottom:4px;
+}
+.passage-meta{ font-size:11.5px; color: var(--ink-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:22px; }
+.passage-body{ font-size:15px; line-height:1.85; color:#33302b; }
+.passage-body p{ margin-bottom:16px; text-align:justify; }
+.passage-body strong{ color: var(--navy); }
+
+.qgroup{ margin-bottom:32px; }
+.qgroup-instructions{
+  background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold);
+  border-radius:8px; padding:14px 16px; margin-bottom:16px; font-size:13.5px; line-height:1.6; color: var(--ink);
+}
+.qgroup-instructions b{ color:var(--navy); }
+
+.qitem{
+  display:flex; gap:12px; padding:14px 14px 14px 10px; border-radius:10px;
+  margin-bottom:8px; background:#fff; border:1px solid var(--line);
+  scroll-margin-top: 24px; transition: border-color .2s, box-shadow .2s;
+}
+.qitem:hover{ border-color:#d8cfba; }
+.qitem.answered{ border-left:3px solid var(--gold); }
+.qitem.flagged{ box-shadow: inset 3px 0 0 var(--flag); }
+
+.qnum{
+  flex-shrink:0; width:30px; height:30px; border-radius:50%;
+  background: var(--navy); color: var(--gold); font-weight:700; font-size:13px;
+  display:flex; align-items:center; justify-content:center;
+}
+.qbody{ flex:1; min-width:0; }
+.qtext{ font-size:14.5px; line-height:1.6; margin-bottom:10px; color: var(--ink); }
+
+.qflag-btn{
+  flex-shrink:0; width:22px; height:22px; border-radius:6px; border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:12px;
+  color:#c9c0ad; transition: all .15s; align-self:flex-start;
+}
+.qflag-btn:hover{ border-color: var(--flag); }
+.qflag-btn.on{ background: var(--flag); border-color: var(--flag); color:#fff; }
+
+/* answer inputs */
+.ans-text{
+  width:100%; max-width:260px; padding:9px 11px; border:1.5px solid var(--line);
+  border-radius:7px; font-size:14px; font-weight:500; color: var(--navy); background:#fff;
+}
+.ans-text:focus{ outline:none; border-color: var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.15); }
+
+/* ---- Cloze / Note-completion block ---- */
+.cloze-block{
+  background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold);
+  border-radius:10px; padding:20px 22px; margin-bottom:12px;
+  scroll-margin-top: 24px;
+}
+.cloze-block.has-flag{ box-shadow: inset 3px 0 0 var(--flag); }
+.cloze-title{
+  font-family: var(--font-display); font-weight:700; font-size:15px;
+  color: var(--navy); text-align:center; margin-bottom:16px;
+}
+.cloze-subheading{
+  font-weight:700; font-size:13.5px; color: var(--navy); margin:14px 0 8px;
+}
+.cloze-subheading:first-child{ margin-top:0; }
+.cloze-bullets{ list-style:disc; padding-left:20px; margin:0; }
+.cloze-bullet{
+  font-size:13.5px; line-height:1.75; color: var(--ink); margin-bottom:4px;
+}
+.cloze-bullet.plain{ list-style:none; margin-left:-20px; padding-left:0; }
+.cloze-inline{
+  display:inline-flex; align-items:center; gap:0;
+  vertical-align:middle; margin:0 4px;
+  border:1.5px solid var(--line); border-radius:6px; background:#fdfaf5;
+  transition: border-color .15s;
+}
+.cloze-inline:focus-within{ border-color: var(--gold); box-shadow:0 0 0 2px rgba(212,175,55,0.18); background:#fff; }
+.cloze-inline.answered{ border-color: var(--gold-soft); }
+.cloze-qnum{
+  font-size:10.5px; font-weight:700; color: var(--ink-soft);
+  padding:0 5px 0 7px; white-space:nowrap; line-height:1;
+  border-right:1px solid var(--line); align-self:stretch; display:flex; align-items:center;
+}
+.cloze-input{
+  border:none; background:transparent; outline:none;
+  font-size:13.5px; font-weight:500; color: var(--navy);
+  padding:5px 8px; width:130px; font-family: inherit;
+}
+.cloze-input.wide{ width:180px; }
+.cloze-input::placeholder{ color:#c5bdb0; font-size:12px; }
+
+/* ---- Summary completion block ---- */
+.wordbank{
+  background:#f1ede4; border-radius:8px; padding:11px 14px;
+  font-size:13px; line-height:1.9; color: var(--ink); margin-bottom:12px;
+}
+.wordbank-entry{ margin-right:16px; white-space:nowrap; display:inline-block; }
+.wordbank-entry b{ color: var(--navy); margin-right:4px; }
+.summary-block{
+  background:#fdfaf5; border:1px solid var(--line); border-left:3px solid var(--gold);
+  border-radius:10px; padding:16px 18px; margin-bottom:16px;
+  font-size:13.5px; line-height:2; color: var(--ink); font-style:italic;
+}
+.summary-blank{
+  display:inline-flex; align-items:center; vertical-align:middle;
+  margin:0 2px; border:1.5px solid var(--gold-soft); border-radius:5px;
+  background:#fff; font-style:normal; font-size:11.5px; font-weight:700;
+  color: var(--gold); padding:1px 7px; white-space:nowrap;
+}
+
+.ans-select{
+  padding:9px 11px; border:1.5px solid var(--line); border-radius:7px; font-size:14px;
+  background:#fff; color: var(--navy); font-weight:500; min-width:90px;
+}
+.ans-select:focus{ outline:none; border-color: var(--gold); }
+
+.ans-options{ display:flex; flex-direction:column; gap:8px; }
+.ans-opt{
+  display:flex; align-items:flex-start; gap:9px; padding:9px 11px; border-radius:7px;
+  border:1.5px solid var(--line); cursor:pointer; transition: all .15s; background:#fff;
+}
+.ans-opt:hover{ border-color: var(--gold-soft); background:#fdfaf0; }
+.ans-opt input{ margin-top:2px; accent-color: var(--gold); flex-shrink:0; }
+.ans-opt span{ font-size:13.5px; line-height:1.5; }
+.ans-opt.checked{ border-color: var(--gold); background:#fdfaf0; }
+
+/* highlight marks */
+.hl-yellow{ background: var(--hl-yellow); border-radius:2px; }
+.hl-green{ background: var(--hl-green); border-radius:2px; }
+.hl-blue{ background: var(--hl-blue); border-radius:2px; }
+.hl-pink{ background: var(--hl-pink); border-radius:2px; }
+
+/* highlight floating toolbar */
+.hl-toolbar{
+  position:fixed; display:none; gap:6px; background: var(--navy); padding:7px 8px;
+  border-radius:10px; box-shadow:0 10px 28px rgba(0,0,0,0.3); z-index:500;
+  align-items:center;
+}
+.hl-toolbar.show{ display:flex; }
+.hl-swatch{
+  width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.5);
+  transition: transform .12s;
+}
+.hl-swatch:hover{ transform:scale(1.15); }
+.hl-swatch[data-c="yellow"]{ background: var(--hl-yellow); }
+.hl-swatch[data-c="green"]{ background: var(--hl-green); }
+.hl-swatch[data-c="blue"]{ background: var(--hl-blue); }
+.hl-swatch[data-c="pink"]{ background: var(--hl-pink); }
+.hl-swatch-erase{
+  width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.08); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;
+}
+
+/* ============================================================
+   3. MODALS / OVERLAYS
+   ============================================================ */
+.overlay{
+  position:fixed; inset:0; background:rgba(15,10,5,0.55); backdrop-filter:blur(2px);
+  display:none; align-items:center; justify-content:center; z-index:1000; padding:20px;
+}
+.overlay.show{ display:flex; }
+.modal{
+  background:#fff; border-radius:16px; max-width:460px; width:100%;
+  padding:32px 30px 26px; box-shadow:0 30px 70px rgba(0,0,0,0.4);
+  animation: cardIn .35s cubic-bezier(.22,1,.36,1);
+}
+.modal-title{ font-family: var(--font-display); font-weight:700; font-size:21px; color: var(--navy); margin-bottom:10px; }
+.modal-text{ font-size:14px; line-height:1.65; color: var(--ink-soft); margin-bottom:22px; }
+.modal-text b{ color: var(--danger); }
+.modal-actions{ display:flex; gap:10px; }
+.modal-btn{
+  flex:1; padding:12px; border-radius:9px; font-size:13.5px; font-weight:700;
+  letter-spacing:0.5px; transition: all .15s;
+}
+.modal-btn-secondary{ background:#f1ede4; color: var(--ink); }
+.modal-btn-secondary:hover{ background:#e8e2d4; }
+.modal-btn-primary{ background: var(--navy); color: var(--gold); }
+.modal-btn-primary:hover{ background: var(--navy-deep); }
+
+/* Flagged questions panel */
+.flagpanel{
+  background:#fff; border-radius:16px; max-width:560px; width:100%; max-height:80vh;
+  display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(0,0,0,0.4);
+  animation: cardIn .35s cubic-bezier(.22,1,.36,1);
+}
+.flagpanel-head{ padding:22px 26px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.flagpanel-head h3{ font-family: var(--font-display); font-size:19px; color: var(--navy); }
+.flagpanel-close{ font-size:20px; color: var(--ink-soft); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.flagpanel-close:hover{ background:#f1ede4; }
+.flagpanel-body{ padding:14px 26px 22px; overflow-y:auto; }
+.flagpanel-empty{ text-align:center; padding:40px 0; color: var(--ink-soft); font-size:13.5px; }
+.flagitem{
+  display:flex; justify-content:space-between; align-items:center; padding:12px 14px;
+  border:1px solid var(--line); border-radius:9px; margin-bottom:8px; transition: all .15s;
+}
+.flagitem:hover{ border-color: var(--gold); background:#fdfaf0; }
+.flagitem-left{ display:flex; align-items:center; gap:10px; }
+.flagitem-num{ width:26px; height:26px; border-radius:50%; background: var(--navy); color: var(--gold); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.flagitem-ans{ font-size:12.5px; color: var(--ink-soft); }
+.flagitem-ans.empty{ color: var(--flag); font-style:italic; }
+.flagitem-go{ font-size:11.5px; font-weight:700; color: var(--gold); text-transform:uppercase; letter-spacing:0.5px; }
+
+/* ============================================================
+   4. RESULT SCREEN
+   ============================================================ */
+#screen-result{
+  align-items:center; justify-content:center; overflow-y:auto;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(212,175,55,0.07), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(212,175,55,0.05), transparent 45%),
+    var(--navy-deep);
+  padding:40px 20px;
+}
+.result-wrap{ width:min(560px, 100%); }
+.result-card{
+  background:#fff; border-radius:22px; padding:46px 42px 38px; text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.45);
+  animation: cardIn .6s cubic-bezier(.22,1,.36,1);
+}
+.result-check{
+  width:74px; height:74px; border-radius:50%; background: var(--gold);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 22px;
+  box-shadow:0 10px 26px rgba(212,175,55,0.35);
+}
+.result-check svg{ width:32px; height:32px; }
+.result-title{
+  font-family: var(--font-display); font-weight:700; font-size:25px; color: var(--navy);
+  line-height:1.35;
+}
+.result-title .name-hl{ color: var(--gold); }
+.result-sub{
+  font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--ink-soft);
+  font-weight:600; margin:10px 0 28px;
+}
+.result-stats{
+  display:flex; align-items:stretch; justify-content:center; gap:0; margin-bottom:30px;
+}
+.result-stat{ flex:1; padding:0 18px; }
+.result-stat-divider{ width:1px; background: var(--line); }
+.result-stat-num{
+  font-family: var(--font-display); font-weight:700; font-size:36px; color: var(--navy);
+}
+.result-stat-num.gold{ color: var(--gold); }
+.result-stat-label{
+  font-size:11px; letter-spacing:1px; text-transform:uppercase; color: var(--ink-soft);
+  font-weight:600; margin-top:4px;
+}
+.result-cta-row{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+.result-cta{
+  padding:14px; border-radius:11px; font-size:14.5px; font-weight:700;
+  letter-spacing:0.3px; transition: all .15s; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.result-cta-primary{ background: var(--navy); color: var(--gold); }
+.result-cta-primary:hover{ background: var(--navy-deep); transform:translateY(-1px); }
+.result-cta-secondary{ background:#fdfaf0; border:1.5px solid var(--gold-soft); color: var(--navy); }
+.result-cta-secondary:hover{ background:#fbf3da; }
+
+/* ============================================================
+   5. ANSWER SHEET SCREEN (screenshot-friendly grid)
+   ============================================================ */
+#screen-sheet{
+  align-items:flex-start; justify-content:center; overflow-y:auto;
+  background: var(--cream); padding:36px 20px;
+}
+.sheet-wrap{ width:min(980px, 100%); }
+.sheet-card{
+  background:#fff; border-radius:18px; padding:32px 34px; box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  border:1px solid var(--line);
+}
+.sheet-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; flex-wrap:wrap; gap:10px; }
+.sheet-title{ font-family: var(--font-display); font-weight:700; font-size:22px; color: var(--navy); }
+.sheet-meta{ font-size:12.5px; color: var(--ink-soft); text-align:right; line-height:1.6; }
+.sheet-warn{
+  background:#fff0e9; border:1.5px solid #f3c4a8; border-left:4px solid var(--flag);
+  border-radius:10px; padding:13px 16px; font-size:13px; line-height:1.6; color:#8a3d22;
+  margin:18px 0 22px; font-weight:600;
+}
+.sheet-grid{
+  display:grid; grid-template-columns: repeat(10, 1fr); gap:8px;
+}
+.sheet-cell{
+  border:1.5px solid var(--line); border-radius:8px; padding:8px 6px; text-align:center;
+}
+.sheet-cell .n{ font-size:10.5px; color: var(--ink-soft); font-weight:700; margin-bottom:3px; }
+.sheet-cell .v{ font-size:13px; font-weight:700; color: var(--navy); word-break:break-word; }
+.sheet-cell .v.empty{ color:#c9c0ad; font-weight:500; font-style:italic; font-size:11px; }
+.sheet-footer{ display:flex; justify-content:center; margin-top:26px; }
+
+/* ============================================================
+   6. REVIEW MODE BANNER
+   ============================================================ */
+.review-banner{
+  display:none; background: var(--navy); color:#fff; padding:11px 22px;
+  align-items:center; justify-content:space-between; flex-shrink:0;
+  font-size:12.5px;
+}
+.review-banner.show{ display:flex; }
+.review-banner b{ color: var(--gold); }
+.review-banner-btn{
+  background: var(--gold); color: var(--navy); padding:8px 16px; border-radius:7px;
+  font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;
+}
+.review-banner-btn:hover{ opacity:0.88; }
+
+/* ============================================================
+   7. LOADING / TOAST
+   ============================================================ */
+.toast{
+  position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+  background: var(--navy); color:#fff; padding:13px 22px; border-radius:10px;
+  font-size:13px; box-shadow:0 12px 30px rgba(0,0,0,0.3); z-index:2000;
+  opacity:0; pointer-events:none; transition: all .3s;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+.spinner{
+  width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff;
+  border-radius:50%; animation: spin .7s linear infinite; display:inline-block; vertical-align:middle; margin-right:8px;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ============================================================
+   8. RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px){
+  .panel-left, .panel-right{ padding:24px 22px; }
+  .tb-brand-sub, .tb-student{ display:none; } /* ẩn bớt trên màn hẹp */
+}
+@media (max-width: 860px){
+  .split-container{ flex-direction:column; }
+  .resizer{ display:none; }
+  .panel-left, .panel-right{ width:100% !important; height:50%; }
+  .sheet-grid{ grid-template-columns: repeat(5,1fr); }
+  .tb-qmap-wrap{ display:none; } /* ẩn qmap ngang trên mobile, vẫn mở được qua panel flag */
+}
+@media (max-height: 720px){
+  .topbar{ height:44px; }
+  .sb-timer{ font-size:17px; }
+  .sb-btn{ height:28px; font-size:10px; padding:0 9px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 1. LOGIN SCREEN ================= -->
+<div class="screen active" id="screen-login">
+  <div class="login-card">
+    <div class="login-logo">G<span>.</span>EDU</div>
+    <div class="login-sub">IELTS Academic Reading</div>
+    <div class="login-test-name" id="login-test-name">[TÊN BÀI TEST — VD: Reading Test 7]</div>
+    <div class="login-divider"></div>
+
+    <div class="login-field">
+      <label>Họ và tên học sinh</label>
+      <input type="text" id="input-name" placeholder="VIẾT IN HOA" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Lớp học</label>
+      <input type="text" id="input-class" placeholder="VIẾT IN HOA" autocomplete="off">
+    </div>
+
+    <div class="login-note" data-locked-id="login-note"><!-- nội dung được khóa, JS sẽ tự bơm vào lúc tải trang --></div>
+
+    <button class="login-btn" id="btn-start">Bắt đầu làm bài</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- ================= 2. EXAM SCREEN ================= -->
+<div class="screen" id="screen-exam">
+  <div class="exam-shell">
+
+    <!-- ---- Top Bar ---- -->
+    <div class="topbar">
+      <div class="tb-brand">
+        <div>
+          <div class="tb-brand-logo">G<span style="color:var(--gold)">.</span>EDU</div>
+          <div class="tb-brand-sub" id="sb-test-name">[TÊN BÀI TEST]</div>
+        </div>
+      </div>
+
+      <div class="tb-student">
+        <b id="sb-student-name">—</b>&nbsp;·&nbsp;Lớp:&nbsp;<span id="sb-student-class">—</span>
+      </div>
+
+      <div class="tb-qmap-wrap">
+        <div class="tb-qmap-label">MAP</div>
+        <div class="qmap" id="qmap"></div>
+        <div class="tb-map-progress" id="sb-map-progress">0/40</div>
+      </div>
+
+      <div class="tb-timer-wrap">
+        <div class="tb-timer-label">Còn lại</div>
+        <div class="sb-timer" id="sb-timer">60:00</div>
+      </div>
+
+      <div class="tb-actions">
+        <button class="sb-btn sb-btn-flag" id="btn-open-flags">🚩 Đánh dấu</button>
+        <button class="sb-btn sb-btn-submit" id="btn-submit">Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- ---- Main ---- -->
+    <main class="exam-main">
+      <div class="review-banner" id="review-banner">
+        <span data-locked-id="review-banner-text"><!-- khóa, JS bơm --></span>
+        <button class="review-banner-btn" id="btn-back-to-result">Quay lại kết quả</button>
+      </div>
+
+      <div class="tabs-bar" id="tabs-bar"><!-- [JS GENERATED: passage tab buttons] --></div>
+
+      <div class="split-container" id="split-container">
+        <div class="panel panel-left" id="panel-passage">
+          <!-- [PLACEHOLDER: PASSAGE CONTENT — AI Studio chèn vào đây cho từng tab/passage] -->
+          <div class="passage-title">[Tiêu đề bài đọc]</div>
+          <div class="passage-meta">Passage 1</div>
+          <div class="passage-body">
+            <p>[Nội dung đoạn văn...]</p>
+          </div>
+        </div>
+
+        <div class="resizer" id="resizer"></div>
+
+        <div class="panel panel-right" id="panel-questions">
+          <!-- [PLACEHOLDER: QUESTION GROUPS — AI Studio chèn .qgroup theo từng passage] -->
+          <div class="qgroup">
+            <div class="qgroup-instructions"><b>Questions 1–5</b><br>[Hướng dẫn câu hỏi...]</div>
+            <!-- mỗi câu hỏi: .qitem có qnum / qtext / input đáp án / qflag-btn -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Floating highlight toolbar -->
+<div class="hl-toolbar" id="hl-toolbar">
+  <div class="hl-swatch" data-c="yellow"></div>
+  <div class="hl-swatch" data-c="green"></div>
+  <div class="hl-swatch" data-c="blue"></div>
+  <div class="hl-swatch" data-c="pink"></div>
+  <div class="hl-swatch-erase" id="hl-erase">✕</div>
+</div>
+
+<!-- ================= MODALS ================= -->
+
+<!-- Submit confirm modal -->
+<div class="overlay" id="overlay-submit">
+  <div class="modal">
+    <div class="modal-title" data-locked-id="submit-modal-title"><!-- khóa, JS bơm --></div>
+    <div class="modal-text">
+      <span data-locked-id="submit-modal-prefix"><!-- khóa --></span> <b id="modal-answered-count">0</b><span data-locked-id="submit-modal-suffix"><!-- khóa --></span>
+      <span id="modal-unanswered-warn"></span><br><br>
+      <span data-locked-id="submit-modal-footer"><!-- khóa --></span>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-secondary" id="btn-cancel-submit">Làm tiếp</button>
+      <button class="modal-btn modal-btn-primary" id="btn-confirm-submit">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- Flagged questions panel -->
+<div class="overlay" id="overlay-flags">
+  <div class="flagpanel">
+    <div class="flagpanel-head">
+      <h3>🚩 Câu đã đánh dấu</h3>
+      <button class="flagpanel-close" id="btn-close-flags">✕</button>
+    </div>
+    <div class="flagpanel-body" id="flagpanel-body">
+      <div class="flagpanel-empty" data-locked-id="flagpanel-empty"><!-- khóa, JS bơm --></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3. RESULT SCREEN ================= -->
+<div class="screen" id="screen-result">
+  <div class="result-wrap">
+    <div class="result-card">
+      <div class="result-check">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 13l4 4L19 7" stroke="#1a1208" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="result-title">
+        Chúc mừng <span class="name-hl" id="result-name">—</span><br>đã hoàn thành bài thi!
+      </div>
+      <div class="result-sub">G.EDU — <span id="result-test-name">[Tên bài test]</span></div>
+
+      <div class="result-stats">
+        <div class="result-stat">
+          <div class="result-stat-num" id="result-score">0/40</div>
+          <div class="result-stat-label">Số câu đúng</div>
+        </div>
+        <div class="result-stat-divider"></div>
+        <div class="result-stat">
+          <div class="result-stat-num gold" id="result-band">—</div>
+          <div class="result-stat-label">Band Score</div>
+        </div>
+      </div>
+
+      <div class="result-cta-row">
+        <button class="result-cta result-cta-primary" id="btn-go-sheet">📋 Xem Bảng Tổng Hợp Đáp Án</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 4. ANSWER SHEET SCREEN ================= -->
+<div class="screen" id="screen-sheet">
+  <div class="sheet-wrap">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <div class="sheet-title">Answer Sheet</div>
+        <div class="sheet-meta">
+          <span id="sheet-name">—</span> · Lớp <span id="sheet-class">—</span><br>
+          <span id="sheet-test-name">[TÊN BÀI TEST]</span>
+        </div>
+      </div>
+      <div class="sheet-warn" data-locked-id="sheet-warn"><!-- khóa, JS bơm --></div>
+      <div class="sheet-grid" id="sheet-grid"><!-- [JS GENERATED: 40 sheet-cell] --></div>
+      <div class="sheet-footer">
+        <button class="result-cta result-cta-primary" id="btn-go-review">Đã lưu — Xem lại bài làm →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   G.EDU IELTS READING — CORE LOGIC
+   ------------------------------------------------------------
+   AI STUDIO HƯỚNG DẪN CHÈN DATA: tìm các khối đánh dấu
+   "// ===== TODO[AI STUDIO]" bên dưới — đó là toàn bộ chỗ cần
+   nhét nội dung đề + đáp án. Phần còn lại là logic UX/UI dùng
+   chung, không cần đụng vào.
+   ============================================================ */
+
+/* ---------- 0. CONFIG — TODO[AI STUDIO]: điền các giá trị này ---------- */
+const TEST_NAME   = 'vol9_read1';
+const TEST_LABEL  = 'Reading — Vol.9 Test 1';
+const GAS_URL     = 'https://script.google.com/macros/s/AKfycbze-ULqfpnB5IcJxAvg2m7IfSqkoUY4JmoHnjvpuGvxodzmLbhHHlcqxfcnha2aahY/exec';
+const DURATION_MIN = 60;                    // phút làm bài
+const TOTAL_QUESTIONS = 40;
+const LS_PREFIX = TEST_NAME.replace('reading_','rt_') + '_'; // vd rt_testX_ -> tuỳ chỉnh nếu muốn ngắn hơn (rt7_)
+
+document.getElementById('login-test-name').textContent = TEST_LABEL;
+document.getElementById('sb-test-name').textContent = TEST_LABEL;
+document.getElementById('sheet-test-name').textContent = TEST_LABEL;
+
+/* ============================================================
+   ⚠️ KHÓA NỘI DUNG NOTICE / CẢNH BÁO — KHÔNG ĐƯỢC SỬA, KHÔNG ĐƯỢC
+   VIẾT LẠI, KHÔNG ĐƯỢC DIỄN GIẢI LẠI BẰNG AI KHI MERGE DATA.
+   ------------------------------------------------------------
+   AI STUDIO / BẤT KỲ CÔNG CỤ MERGE NÀO: đây là các đoạn văn bản
+   pháp lý/vận hành cố định của G.EDU (cảnh báo nộp bài, lưu ý
+   chụp Answer Sheet, banner review mode...). TUYỆT ĐỐI không
+   được tự ý đổi câu chữ, rút gọn, dịch lại, hay "cải thiện văn
+   phong" các giá trị bên dưới khi xử lý/merge nội dung đề thi.
+   Nếu cần thay đổi nội dung đề thi, chỉ được sửa các biến ở mục
+   "0. CONFIG", "1. PASSAGES & QUESTIONS DATA" và "2. ĐÁP ÁN ĐÚNG"
+   phía trên — KHÔNG đụng vào khối LOCKED_NOTICES này.
+
+   Cơ chế bảo vệ: toàn bộ text bên dưới được JS bơm vào DOM lúc
+   khởi động (không hard-code sẵn trong HTML) + có hàm
+   verifyLockedNotices() kiểm tra lại sau khi DOM sẵn sàng, nếu
+   phát hiện bị ghi đè sai lệch sẽ tự động phục hồi đúng bản gốc.
+   ============================================================ */
+const LOCKED_NOTICES = Object.freeze({
+  'login-note': 'Vui lòng nhập Họ tên và Lớp bằng <b>CHỮ IN HOA</b>. Thông tin chính xác sẽ giúp hệ thống ghi nhận và khôi phục bài làm nếu bạn thoát hoặc tải lại trang.',
+  'review-banner-text': '📖 Đang xem lại bài làm — <b>chế độ chỉ xem, không thể chỉnh sửa</b>',
+  'sheet-warn': '📸 Vui lòng chụp lại Answer Sheet để lưu bài làm — phòng trường hợp thoát trang hoặc đổi thiết bị làm mất kết quả.',
+  'submit-modal-title': 'Xác nhận nộp bài?',
+  'submit-modal-prefix': 'Bạn đã trả lời',
+  'submit-modal-suffix': '/40 câu.',
+  'submit-modal-footer': 'Sau khi nộp, bạn sẽ không thể chỉnh sửa đáp án.',
+  'flagpanel-empty': 'Chưa có câu nào được đánh dấu.'
+});
+
+function applyLockedNotices(){
+  document.querySelectorAll('[data-locked-id]').forEach(el=>{
+    const key = el.getAttribute('data-locked-id');
+    if(LOCKED_NOTICES.hasOwnProperty(key)){
+      el.innerHTML = LOCKED_NOTICES[key];
+    }
+  });
+}
+
+/* Tự kiểm tra & tự chữa lành: chạy lại sau khi toàn bộ app khởi tạo,
+   phòng trường hợp công cụ merge bên ngoài (AI Studio) đã ghi đè
+   trực tiếp innerHTML của các phần tử data-locked-id bằng nội dung
+   khác trước khi/khi nạp trang. */
+let _isFixingLockedNotices = false;
+function verifyLockedNotices(){
+  if(_isFixingLockedNotices) return; // tránh vòng lặp với MutationObserver
+  let fixedCount = 0;
+  document.querySelectorAll('[data-locked-id]').forEach(el=>{
+    const key = el.getAttribute('data-locked-id');
+    const expected = LOCKED_NOTICES[key];
+    if(expected !== undefined && el.innerHTML.trim() !== expected.trim()){
+      _isFixingLockedNotices = true;
+      el.innerHTML = expected;
+      _isFixingLockedNotices = false;
+      fixedCount++;
+    }
+  });
+  if(fixedCount > 0){
+    console.warn('[G.EDU LOCK] Phát hiện ' + fixedCount + ' đoạn notice bị thay đổi sai lệch — đã tự động khôi phục về bản gốc.');
+  }
+}
+
+applyLockedNotices();
+verifyLockedNotices();
+/* Lớp bảo vệ bổ sung: theo dõi DOM thời gian thực, nếu bất kỳ phần tử
+   data-locked-id nào bị thay đổi nội dung sau khi trang đã chạy (vd do
+   script merge bên ngoài chèn lại) thì tự động phục hồi ngay lập tức. */
+const lockedNoticeObserver = new MutationObserver(()=> verifyLockedNotices());
+document.querySelectorAll('[data-locked-id]').forEach(el=>{
+  lockedNoticeObserver.observe(el, { childList:true, characterData:true, subtree:true });
+});
+
+/* ---------- 1. PASSAGES & QUESTIONS DATA — TODO[AI STUDIO] ----------
+   Khai báo toàn bộ nội dung đề tại đây. Cấu trúc mẫu bên dưới.
+   QUESTION_DEFS: mảng mô tả từng câu hỏi để hệ thống tự sinh
+   qmap, sheet, flag, validate — không cần viết tay HTML câu hỏi
+   trong panel-questions (nhưng nếu AI Studio muốn viết tay HTML
+   trực tiếp thay vì dùng renderer, vẫn được — chỉ cần đảm bảo
+   mỗi qitem có id="anchor-{n}", input có atribute data-q="{n}",
+   và nút flag có class qflag-btn data-q="{n}").
+
+   type hỗ trợ: 'text' (fill-in/short answer), 'select' (dropdown,
+   dùng cho matching/letter bank), 'radio' (MCQ chọn 1),
+   'checkbox-pair' (MCQ chọn 2, vd Q19-20 dùng chung 1 group key)
+
+   PASSAGES: mảng 3 phần tử {title, meta, html} cho 3 tab.
+------------------------------------------------------------- */
+const PASSAGES = [
+  { title: 'The Baobabs of Madagascar', meta: 'Passage 1', html: `
+    <p style="font-style:italic; margin-bottom:14px;">The ancient baobabs of Madagascar are some of the largest and most distinctive trees in the world, but they face an uncertain future</p>
+    <p>The island of Madagascar in the Indian Ocean is the best place in the world to see baobabs. These spectacular trees, with their massive trunks and distinctive horizontal root-like branches, can live over 800 years. Of the eight known species, six are found only there, while a seventh has made its way across the Mozambique Channel from mainland Africa with a certain amount of human help. Some of the most visited and photographed baobabs in Madagascar are at the Avenue des Baobabs in the western province of Menabe, close to the town of Morondava. There, a dozen trees straddle a narrow sandy road, soaring 30 metres into the sky. Known as renala – 'mother of the forest' - in the local Malagasy* language, these trees belong to the tallest baobab species in the world: Adansonia grandidieri, named after two great 19th-century French botanists, Michel Adanson and Alfred Grandidier.</p>
+    <p>Baobabs have religious and spiritual significance for many Malagasy tribes, although the majority of the island's population will probably never see one – they only grow along the western margin of the island and not in the more populous central highlands. However, as the national tree and the national emblem, the trees are an ideal symbol for increasing awareness not only of the endangered forests, but also of the traditional beliefs of the people who live alongside them. But what does the future hold for the Malagasy baobabs?</p>
+    <p>The Avenue des Baobabs is something of a contradiction; the 'natural' scene that tourists visit is actually man-made. While the trees themselves are natural enough, the surrounding landscape was created by humans. Back in the early 20th century, much of the Morondava plain was cleared for rice and sugar-cane fields. However, many baobabs were spared because they are valuable as a food source and renewable building material, or they simply survived the fires that were set to clear the dry deciduous forest around them. These days many stand alone in fields, a reminder of where the forest once was. But now it seems that even the mighty baobabs are falling down. 'Every year I see new trees that have fallen,' says Jim Bond, an ethnobotanist who has studied Madagascar's baobabs for more than a decade. The exact cause of the falling baobabs is uncertain, but some people think that the water used to irrigate the nearby fields is partly to blame. Baobabs are adapted to the annual wet season, but their roots can't cope with constantly waterlogged soils. Lone trees separated from the surrounding forest are also susceptible to cyclones, which reach speeds of over 200 kph in the area, and can easily uproot even a 30-metre baobab.</p>
+    <p>Baobabs elsewhere on the island are also facing a host of threats, with three of the six native species now listed as endangered by the World Conservation Union. David Baum from the University of Wisconsin has spent years researching Malagasy baobabs. 'The main threat to their survival is land clearance for farming, which probably suppresses regeneration,' he says. Burning is the usual method of clearing land, and while baobabs have some resistance to this, they will eventually succumb to repeated burning. Human disturbance in the forest, such as logging, is also a problem. This practice may be promoting the rapid spread of shrubby undergrowth, which quickly fills in the bright forest gaps needed for baobab germination. Another problem the trees face is the dispersal of their seeds. Baum suggests that dispersal is being limited by the absence of two large, now extinct animals – a gorilla-sized lemur and the three-metre-tall elephant bird. Passage through the digestive tract of these giant fruit-eating animals probably once played a vital role in the distribution of the renala baobabs in particular.</p>
+    <p>The Malagasy government is becoming increasingly concerned as the baobab is key to the local tourism industry, and thus to the economy of the island as a whole. But visiting and photographing the solitary trees in the dramatic open landscape at the Avenue des Baobabs isn't the only way to experience baobabs in Madagascar. Within a few hours' drive of Morondava, three species of baobab can be seen in largely intact, dry forest habitat. Jim Bond has led expeditions of Malagasy and foreign participants to the Mikea forest in the island's southwest, which is almost certainly one of the least studied and least damaged areas of baobab forest left in Madagascar. On his expeditions Bond works closely with local people to search for, and create maps of baobab distribution. He also plans to compile an illustrated children's book of the many local folk-tales about the tree, hoping that national and international versions will help to spread the word about how important baobabs are in Malagasy culture. But it's going to require some swift and coordinated action to ensure that the baobab becomes a symbol of conservation success, rather than a symbol of humanity's mistakes.</p>
+    <p style="font-size:0.85em; color:var(--ink-soft); margin-top:14px;">* Malagasy: of Madagascar</p>
+  ` },
+  { title: 'Coins – the first form of money', meta: 'Passage 2', html: `
+    <p>Few people pay much attention to coins; we take them for granted. Since the advent of paper currency and the abandonment of a monetary system based on intrinsic or actual value, they have been demoted to the status of change: what is left when you have paid for something with 'paper' money. There is even a belief that they will one day be obsolete, as will paper or plastic notes, and money will at last have achieved the pure status of a mathematical formulation, a system of electronic credits and debits.</p>
+    <p>In the modern media environment, the sheer number of visual images is overwhelming, but it makes one stop to think that coins are among the most durable of our artefacts, and future archaeologists will scrutinise coins in order to learn about their distant ancestors. This is exactly the way ancient coins have informed us for over four millennia. There are thousands of different coins, each designed to carry meaning as well as value, tiny but rich sources of documentary evidence about events and cultural attitudes, frequently produced with exquisite craftsmanship.</p>
+    <p>Coins in Europe date from 2,500 to 2,700 years ago, and seem to have originated in the ancient kingdom of Lydia, in what is now Turkey. Before coins, trade was based on barter: the direct trade of commodities. Barter required the physical presence of both commodities that were being traded. Metal coins were far more portable, and not subject to the same spoilage on long sea journeys as a commodity like grain might be if it became wet. However, they could also be accumulated, and these hoards could be stolen. Coins were therefore a temptation to criminals. The Greeks, however, were the first to realise the full potential of the new invention. They were a trading people of seafarers. Their civilisation, which was composed of dozens of city-states, was highly decentralised. Despite the potential for theft, the Greeks realised that they could benefit enormously from a system that used coins, because it meant that they no longer had to carry goods with them to barter.</p>
+    <p>The value of coins was generally based on the intrinsic value of the metal they were made of. At first this was mostly silver, and this meant that the discovery of silver mines on Greek territory actually increased the quantity of money they could produce. Had the Greek mining been on a larger scale, it could have caused problems similar to those faced by the Spanish centuries later, when so much gold from the New World was brought into their economy that it resulted in serious inflation. One advantage of intrinsic value was that coins could be weighed to determine the amount of metal they contained, so that the only thing an issuing state had to guarantee was the purity of the metal to prevent accusations of fraud and cheating, which could cause fighting and unrest. This was quite difficult to do, especially with coins made of gold, until Archimedes realised that different metals have different weight-volume ratios, and that by measuring the amount of displacement when coins were immersed in water, it was possible to establish whether gold was alloyed with silver.</p>
+    <p>All ancient coins were made by hand using engraved metal moulds. Many hundreds of coins were made, and as a result the moulds often cracked and new ones had to be engraved. This explains the endless variety encountered in coins with the same designs because the moulds had to be remade repeatedly, by many different artisans. One of the distinctive features of coins, in fact, is that they are the work of anonymous craftsmen, and yet each coin is an intimate reflection of the character of its city of origin. It was the Greeks who realised that coins could have a double function, as a unit of value and as a symbol of the identity of the city that issued them. The Greek view of life was deeply motivated by a spirit of competition, and coins, which circulated around the trading world, were a way of advertising the qualities of each particular city-state.</p>
+    <p>Interestingly, Greek coins from the city of Athens, which was the home of the greatest sculptors of the classical period, seem to have been completely disconnected from the high sculptural tradition. The beautiful features of the city's patron, Athena (with her owl on the reverse of the coin), seem to have been repeated virtually unaltered for many years. Perhaps this was because the Athenian currency had grown increasingly to be the international standard and, like the US dollar today, a uniform design implied integrity.</p>
+    <p>One side of a coin was always occupied by the head of a divinity, so it was a relatively small step, at around 323 BC, for Greek coins to replace that head with the portrait of the reigning monarch, a tradition that has continued in monarchies to the present day. Republics may have either symbolic heads – going back to the older tradition of divinities – or the features of a distinguished past head of state. The Romans adopted the Greek practice of coin design and as a result, the features of many great Romans have survived and are known to modern generations, despite the fact that the art of portrait painting was completely lost for more than a millennium following the fall of the Roman Empire.</p>
+  ` },
+  { title: 'Creating a Better Grapefruit', meta: 'Passage 3', html: `
+    <p style="font-style:italic; margin-bottom:14px;">By blocking the right taste receptors, biotech researchers turn bitter into sweet</p>
+    <p><b>A</b> There is a reason why grapefruit juice is served in little glasses. Most people don't want to drink more than a few ounces at a time. This is because a natural chemical compound found in grapefruit, naringin, has a bitter taste. Some people like that bitterness in small doses and believe it enhances the general flavour, but others would rather avoid it altogether. So juice packagers often select grapefruit with low naringin content, even though the compound has antioxidant properties that some nutritionists contend may help prevent many serious diseases.</p>
+    <p><b>B</b> It is possible, however, to get the goodness of grapefruit without the bitter taste. In a test conducted by a biotechnology company, sets of two miniature white paper cups, labelled 304 and 305, were placed before five people seated around a conference table. Each person drank from one cup and then the other, cleansing their palates between tastes with water and a cracker. Even the smallest sip of 304 had grapefruit's unmistakeable bite. But 305 was smoother; there was the sour taste of citrus but none of the bitterness of naringin. This juice had been treated with AMP, a compound that blocks the bitterness in foods without making them less nutritious.</p>
+    <p><b>C</b> Taste research is a booming business these days, with scientists delving into all five basics: sweet, bitter, sour, salty, and umami (the savory taste of protein). However, bitterness is of special interest to the food industry because it is present in so many different types of food. There are thousands of bitter-tasting compounds in nature. They defend plants by warning animals away and protect animals by letting them know when a plant may be poisonous. But the system isn't foolproof. Grapefruit and bitter green vegetables like Brussels sprouts and kale are nutritious despite - and sometimes because of - their bitter-tasting components.</p>
+    <p><b>D</b> 'Humans are the only species that enjoys a bitter taste,' says Charles Zuker, a neuroscientist at the University of California School of Medicine at San Diego. 'Every other species is averse to bitter because it means bad news. But we have learned to enjoy it. We drink coffee, which is bitter, and quinine (in tonic water) too. We enjoy having that spice in our lives.' Because bitterness can be pleasant in small quantities but repellent when intense, bitter blockers like AMP could make a whole range of foods, drinks and medicines more palatable.</p>
+    <p><b>E</b> People have varying capacities for tasting bitterness and the differences appear to be genetic. About 75% of people are sensitive to the taste of some well-identified bitter compounds. Those who are sensitive seem to be less likely than others to eat bitter vegetables, according to Stephen Wooding, a geneticist at the University of Utah. Some people who have an unusually high number of taste buds, and are known as 'supertasters', are especially sensitive to these compounds. Supertasters tend to shun all kinds of bitter-tasting things, including vegetables, coffee, and dark chocolate.</p>
+    <p><b>F</b> The tongue is covered with taste buds. Under the microscope each one looks like an onion, consisting of 50 to 100 elongated cells running from the top of the taste buds to the bottom. At the top is a group of receptors that captures the taste molecules, known as tastants, in food and drink. The receptors function much like those for sight and smell. Once a bitter signal has been received, it is relayed via proteins known as G proteins. The G protein involved in the perception of bitterness, sweetness and umami was identified in the early 1990s by Robert Margolskee, at Mount Sinai School of Medicine in New York. The protein triggers a cascade of chemical reactions that lead to ion concentrations within the cell. Ultimately, this delivers a signal to the brain that registers as bitter.</p>
+    <p><b>G</b> Once they understood the taste mechanism, scientists began to think of ways to interfere with it. They tried AMP, an organic compound found in breast milk and other substances, that is created as cells break down food. AMP has no bitterness of its own, but when put in foods, as Margolskee and his colleagues discovered, it attaches to bitter-taste receptors. As effective as it is, AMP may not be able to dampen every type of bitter taste because it probably doesn't attach to all 30 bitter-taste receptors.</p>
+    <p><b>H</b> Some taste researchers believe that, in time, compounds like AMP will help make processed foods less unhealthy. Consider, for example, that a single cup of canned chicken noodle soup contains 850 milligrams of sodium chloride, or table salt - more than a third of the recommended daily allowance. The salt masks the bitterness created by the high temperatures used in the canning process, which cause sugars and amino acids to react. Part of the table salt could be replaced by another type of salt, potassium chloride, which tends to be scarce in some people's diets because of its bitter taste. But that bitter taste could be eliminated with a dose of AMP. Bitter blockers could also be used in place of sugary cherry and grape flavourings in children's cough syrups, and they could dampen the bitterness of drugs like antihistamines, antibiotics and other similar products.</p>
+    <p><b>I</b> A number of foodmakers have already begun to experiment with AMP in their products, and other bitter blockers are being developed. In a few years, perhaps, after food companies have taken the bitterness from canned soup and improved the taste of medicines, they can set their sights on something more useful: a bitter blocker in a bottle that any of us can sprinkle on our Brussels sprouts or stir into our grapefruit juice.</p>
+  ` },
+];
+
+/* Mỗi nhóm câu hỏi gắn với 1 passage (passageIndex 0/1/2) và có
+   instructionsHtml hiển thị phía trên nhóm. */
+const TFNG_OPTS = [
+  {key:'TRUE', label:'TRUE'}, {key:'FALSE', label:'FALSE'}, {key:'NOT GIVEN', label:'NOT GIVEN'}
+];
+
+const HEADING_OPTS = [
+  {key:'i',    label:'Training coin makers'},
+  {key:'ii',   label:'A form of regional promotion'},
+  {key:'iii',  label:'More gold than silver in Greece'},
+  {key:'iv',   label:'Calculating what a coin was worth'},
+  {key:'v',    label:'A simpler, more efficient way of trading'},
+  {key:'vi',   label:'Putting a face to famous historical names'},
+  {key:'vii',  label:'An uncertain future'},
+  {key:'viii', label:'Careless workmanship caused breakages'},
+  {key:'ix',   label:'Unchanging coins signalled trustworthiness'},
+  {key:'x',    label:'Reading the writing on coins'},
+  {key:'xi',   label:'Significant records of past societies'},
+];
+
+const PARA_OPTS_27_33 = [
+  {key:'A', label:'A'}, {key:'B', label:'B'}, {key:'C', label:'C'}, {key:'D', label:'D'},
+  {key:'E', label:'E'}, {key:'F', label:'F'}, {key:'G', label:'G'}, {key:'H', label:'H'}, {key:'I', label:'I'},
+];
+
+const QUESTION_GROUPS = [
+  /* ---------- PASSAGE 1 (index 0) ---------- */
+  {
+    passageIndex: 0,
+    instructionsHtml: '<b>Questions 1–6</b><br>Do the following statements agree with the information given in the text? Choose <b>TRUE</b> if the statement agrees with the information, <b>FALSE</b> if the statement contradicts the information, or <b>NOT GIVEN</b> if there is no information on this.',
+    questions: [
+      { n:1, type:'select', text:'All of the baobab species found on Madagascar are unique to the island.', options: TFNG_OPTS },
+      { n:2, type:'select', text:'Adanson and Grandidier were the first foreign botanists to visit Madagascar.', options: TFNG_OPTS },
+      { n:3, type:'select', text:'The baobab can be found in most areas of Madagascar.', options: TFNG_OPTS },
+      { n:4, type:'select', text:'The landscape around the Avenue des Baobabs is the result of agricultural development.', options: TFNG_OPTS },
+      { n:5, type:'select', text:'The baobab provides useful products for the local people.', options: TFNG_OPTS },
+      { n:6, type:'select', text:'There is general agreement about the reasons for baobabs falling down.', options: TFNG_OPTS },
+    ]
+  },
+  {
+    passageIndex: 0,
+    type: 'cloze-group',
+    title: 'Baobabs under threat',
+    instructionsHtml: '<b>Questions 7–13</b><br>Complete the notes below. Write <b>ONE WORD ONLY</b> from the passage for each answer.',
+    questions: [ {n:7}, {n:8}, {n:9}, {n:10}, {n:11}, {n:12}, {n:13} ],
+    items: [
+      { text: "Reasons why Madagascar's baobabs are declining in number:" },
+      { subheading: 'Morondava area' },
+      { n:7, before:'trees may be falling down because of', after:'from nearby fields' },
+      { n:8, before:'lone trees are at risk from' },
+      { subheading: 'Forest areas' },
+      { n:9, before:'land clearance: mainly by burning carried out to create space for', after:'activity' },
+      { n:10, before:'practice of', after:'makes seed germination difficult' },
+      { n:11, before:'disappearance of certain', after:'which dispersed baobab seeds' },
+      { text: "Jim Bond's efforts to record information about the baobab:" },
+      { n:12, before:'making', after:'of areas of relatively undamaged baobab forest' },
+      { n:13, before:'producing a', after:'showing importance of baobab in local culture' },
+    ]
+  },
+
+  /* ---------- PASSAGE 2 (index 1) ---------- */
+  {
+    passageIndex: 1,
+    instructionsHtml: '<b>Questions 14–20</b><br>Reading Passage 2 has seven paragraphs. Choose the correct heading for each paragraph from the list of headings below.'
+      + '<div class="wordbank" style="margin-top:10px;">'
+      + HEADING_OPTS.map(o => `<span class="wordbank-entry"><b>${o.key}</b>${o.label}</span>`).join('')
+      + '</div>',
+    questions: [
+      { n:14, type:'select', text:'Paragraph 1', options: HEADING_OPTS },
+      { n:15, type:'select', text:'Paragraph 2', options: HEADING_OPTS },
+      { n:16, type:'select', text:'Paragraph 3', options: HEADING_OPTS },
+      { n:17, type:'select', text:'Paragraph 4', options: HEADING_OPTS },
+      { n:18, type:'select', text:'Paragraph 5', options: HEADING_OPTS },
+      { n:19, type:'select', text:'Paragraph 6', options: HEADING_OPTS },
+      { n:20, type:'select', text:'Paragraph 7', options: HEADING_OPTS },
+    ]
+  },
+  {
+    passageIndex: 1,
+    type: 'checkbox-pair-group',
+    pairKey: '21-22',
+    instructionsHtml: '<b>Questions 21–22</b><br>Choose <b>TWO</b> correct answers.',
+    text: 'Select TWO comments made by the writer',
+    questions: [ {n:21}, {n:22} ],
+    options:[
+      {key:'A', label:'There is no record of the names of the coin makers.'},
+      {key:'B', label:'Coins were not popular as payment for traded objects.'},
+      {key:'C', label:'Coins with the same design often looked quite different.'},
+      {key:'D', label:'Greek coins were more beautiful in design than Roman coins.'},
+      {key:'E', label:'At times, too many coins were produced in Greece.'},
+    ]
+  },
+  {
+    passageIndex: 1,
+    type: 'cloze-paragraph',
+    title: 'Greek traders and coins',
+    instructionsHtml: '<b>Questions 23–26</b><br>Complete the summary below. Write <b>ONE WORD ONLY</b> from the passage for each answer.',
+    questions: [ {n:23}, {n:24}, {n:25}, {n:26} ],
+    html: `The ancient Greek {{23}} was made up of many city-states which were spread over a large area. Many Greeks were seafarers who travelled the seas trading. Before coins, they had to do this through {{24}}. This meant that, whenever they set out, they had to carry a lot of goods, which could get damaged on the voyages. The Greeks liked coins; they were made of metal, and the weather and sea had little effect on them. The Greeks had a plentiful supply of {{25}} which they mined themselves, but were able to avoid the problem of {{26}} which the Spanish encountered much later, after they allowed too much gold from the New World to enter their economy.`
+  },
+
+  /* ---------- PASSAGE 3 (index 2) ---------- */
+  {
+    passageIndex: 2,
+    instructionsHtml: '<b>Questions 27–33</b><br>Reading Passage 3 has nine paragraphs, A–I. Which paragraph contains the following information? You may use any letter more than once.',
+    questions: [
+      { n:27, type:'select', text:'details of an experiment in taste comparison', options: PARA_OPTS_27_33 },
+      { n:28, type:'select', text:'examples of medications that could be improved using compounds that remove bitterness', options: PARA_OPTS_27_33 },
+      { n:29, type:'select', text:"a biological reason why some people don't like bitter-tasting foods", options: PARA_OPTS_27_33 },
+      { n:30, type:'select', text:'an explanation of how the taste process works', options: PARA_OPTS_27_33 },
+      { n:31, type:'select', text:'why bitterness is more interesting commercially than other tastes', options: PARA_OPTS_27_33 },
+      { n:32, type:'select', text:'an example of how compounds that remove bitterness could indirectly benefit health', options: PARA_OPTS_27_33 },
+      { n:33, type:'select', text:'a reason why people have different taste preferences from animals', options: PARA_OPTS_27_33 },
+    ]
+  },
+  {
+    passageIndex: 2,
+    instructionsHtml: '<b>Questions 34–38</b><br>Complete the sentences below. Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.',
+    questions: [
+      { n:34, type:'text', text:'The grapefruit used to make drinks is chosen because it contains a smaller amount of a substance called ____________' },
+      { n:35, type:'text', text:'Animals associate a bitter taste with ____________ plants.' },
+      { n:36, type:'text', text:'Our varying degree of sensitivity to bitter tastes is thought to be ____________' },
+      { n:37, type:'text', text:'People who are extremely aware of bitter tastes are called ____________' },
+      { n:38, type:'text', text:'Receptors inside the ____________ on the tongue detect the taste of food and drink.' },
+    ]
+  },
+  {
+    passageIndex: 2,
+    instructionsHtml: '<b>Questions 39–40</b><br>Choose the correct answer.',
+    questions: [
+      { n:39, type:'radio', text:'The G protein identified by Robert Margolskee', options:[
+        {key:'A', label:'is responsible for transmitting bitter tastes.'},
+        {key:'B', label:'causes dangerous reactions in the cells of the tongue.'},
+        {key:'C', label:'has a similar function to sight and smell receptors.'},
+        {key:'D', label:'can be found only in sweetness and umami.'},
+      ]},
+      { n:40, type:'radio', text:'AMP is an organic compound which is', options:[
+        {key:'A', label:'found only in breast milk.'},
+        {key:'B', label:'bitter-tasting when added to food.'},
+        {key:'C', label:'able to reduce some bitter tastes.'},
+        {key:'D', label:'found in bitter taste receptors.'},
+      ]},
+    ]
+  },
+];
+
+/* ---------- 2. ĐÁP ÁN ĐÚNG — TODO[AI STUDIO] ----------
+   key: số câu (string) -> đáp án đúng (string, lowercase trim sẽ
+   được so khi chấm). Với câu pair (vd 19-20): để 2 key riêng "19"
+   và "20", mỗi key là 1 trong 2 đáp án đúng của cặp đó. */
+const CORRECT_ANSWERS = {
+  "1": "FALSE", "2": "NOT GIVEN", "3": "FALSE", "4": "TRUE", "5": "TRUE", "6": "FALSE",
+  "7": "water", "8": "cyclones", "9": "farming", "10": "logging", "11": "animals", "12": "maps", "13": "book",
+  "14": "vii", "15": "xi", "16": "v", "17": "iv", "18": "ii", "19": "ix", "20": "vi",
+  "21": "A", "22": "C",
+  "23": "civilisation", "24": "barter", "25": "silver", "26": "inflation",
+  "27": "B", "28": "H", "29": "E", "30": "F", "31": "C", "32": "H", "33": "D",
+  "34": "naringin", "35": "poisonous", "36": "genetic", "37": "supertasters", "38": "taste buds",
+  "39": "A", "40": "C"
+};
+
+/* ============================================================
+   3. RENDER ENGINE (dùng chung — không cần sửa)
+   ============================================================ */
+let currentTab = 0;
+let answers = {};       // { "1": "value", "19": "A", ... }
+let flags = {};         // { "1": true }
+let remainingSeconds = DURATION_MIN * 60;
+let timerInterval = null;
+let studentInfo = { name:'', class:'' };
+let isSubmitted = false;
+let isReviewMode = false;
+let lastPayload = null; // lưu payload đã nộp để khôi phục màn result/sheet khi reload
+
+function renderTabs(){
+  const bar = document.getElementById('tabs-bar');
+  bar.innerHTML = '';
+  PASSAGES.forEach((p, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (i===currentTab ? ' active' : '');
+    btn.textContent = 'Passage ' + (i+1);
+    btn.addEventListener('click', ()=> switchTab(i));
+    bar.appendChild(btn);
+  });
+}
+
+// Cache innerHTML của passage (bao gồm <mark> highlight) theo từng tab.
+// Được cập nhật mỗi lần rời tab, để khi quay lại không mất highlight.
+const passageHtmlCache = {};
+
+function switchTab(i){
+  // Lưu lại innerHTML hiện tại của passage đang xem (có cả mark) trước khi rời
+  const currentPanel = document.getElementById('panel-passage');
+  if(currentPanel && currentPanel.querySelector('.passage-body')){
+    passageHtmlCache[currentTab] = currentPanel.innerHTML;
+  }
+  currentTab = i;
+  renderTabs();
+  renderPassage();
+  renderQuestions();
+  renderQMap();
+  initCopyProtection();
+}
+
+function renderPassage(){
+  const p = PASSAGES[currentTab];
+  const panel = document.getElementById('panel-passage');
+
+  if(passageHtmlCache[currentTab]){
+    panel.innerHTML = passageHtmlCache[currentTab];
+    // Khôi phục event listeners cho inline input sau khi restore cache
+    panel.querySelectorAll('.cloze-input[data-q]').forEach(inp=>{
+      const n = inp.dataset.q;
+      inp.disabled = isReviewMode;
+      inp.addEventListener('input', ()=>{
+        setAnswer(n, inp.value.trim());
+        inp.closest('.cloze-inline')?.classList.toggle('answered', !!inp.value.trim());
+      });
+    });
+    return;
+  }
+
+  // Thay token {{n}} trong passage.html thành ô input inline.
+  // AI Studio đặt {{8}}, {{9}}... đúng vị trí blank trong đoạn văn.
+  const processedHtml = (p.html || '').replace(/\{\{(\d+)\}\}/g, (_, n)=>{
+    const val = answers[n] ? escapeAttr(answers[n]) : '';
+    const answered = answers[n] ? ' answered' : '';
+    return `<span class="cloze-inline${answered}" data-qwrap="${n}" id="anchor-${n}">` +
+             `<span class="cloze-qnum">(${n})</span>` +
+             `<input type="text" class="cloze-input" data-q="${n}" ` +
+                    `value="${val}" placeholder="..." autocomplete="off">` +
+           `</span>`;
+  });
+
+  panel.innerHTML = `
+    <div class="passage-title">${p.title}</div>
+    <div class="passage-meta">${p.meta}</div>
+    <div class="passage-body">${processedHtml}</div>
+  `;
+
+  // Gắn event listeners
+  panel.querySelectorAll('.cloze-input[data-q]').forEach(inp=>{
+    const n = inp.dataset.q;
+    inp.disabled = isReviewMode;
+    inp.addEventListener('input', ()=>{
+      setAnswer(n, inp.value.trim());
+      inp.closest('.cloze-inline')?.classList.toggle('answered', !!inp.value.trim());
+    });
+  });
+}
+
+function escapeAttr(str){
+  return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function renderQuestions(){
+  const panel = document.getElementById('panel-questions');
+  panel.innerHTML = '';
+  const groups = QUESTION_GROUPS.filter(g => g.passageIndex === currentTab);
+
+  groups.forEach(group=>{
+    // ── Dạng cloze-group: render toàn bộ nhóm thành 1 block inline ──
+    if(group.type === 'cloze-group'){
+      panel.appendChild(renderClozeGroup(group));
+      return;
+    }
+    if(group.type === 'summary-completion'){
+      panel.appendChild(renderSummaryCompletion(group));
+      return;
+    }
+    if(group.type === 'checkbox-pair-group'){
+      panel.appendChild(renderCheckboxPairGroup(group));
+      return;
+    }
+    if(group.type === 'cloze-paragraph'){
+      panel.appendChild(renderClozeParagraph(group));
+      return;
+    }
+    // ── Dạng thông thường ──
+    const gEl = document.createElement('div');
+    gEl.className = 'qgroup';
+    const instr = document.createElement('div');
+    instr.className = 'qgroup-instructions';
+    instr.innerHTML = group.instructionsHtml;
+    gEl.appendChild(instr);
+
+    group.questions.forEach(q=>{
+      gEl.appendChild(renderQuestionItem(q));
+    });
+    panel.appendChild(gEl);
+  });
+}
+
+function renderClozeGroup(group){
+  const wrapper = document.createElement('div');
+  wrapper.className = 'qgroup';
+
+  if(group.instructionsHtml){
+    const instr = document.createElement('div');
+    instr.className = 'qgroup-instructions';
+    instr.innerHTML = group.instructionsHtml;
+    wrapper.appendChild(instr);
+  }
+
+  const block = document.createElement('div');
+  block.className = 'cloze-block';
+
+  if(group.title){
+    const title = document.createElement('div');
+    title.className = 'cloze-title';
+    title.textContent = group.title;
+    block.appendChild(title);
+  }
+
+  // currentUl: ul đang được append vào — mỗi lần gặp subheading tạo ul mới
+  let currentUl = document.createElement('ul');
+  currentUl.className = 'cloze-bullets';
+
+  const flushUl = ()=>{
+    if(currentUl.children.length > 0){
+      block.appendChild(currentUl);
+      currentUl = document.createElement('ul');
+      currentUl.className = 'cloze-bullets';
+    }
+  };
+
+  (group.items || []).forEach(item=>{
+
+    if(item.subheading){
+      flushUl();
+      const sh = document.createElement('div');
+      sh.className = 'cloze-subheading';
+      sh.textContent = item.subheading;
+      block.appendChild(sh);
+      return;
+    }
+
+    const li = document.createElement('li');
+
+    if(item.text && item.n === undefined){
+      li.className = 'cloze-bullet';
+      li.textContent = item.text;
+      currentUl.appendChild(li);
+      return;
+    }
+
+    li.className = 'cloze-bullet';
+    li.id = 'anchor-' + item.n;
+    li.style.scrollMarginTop = '24px';
+
+    if(item.before) li.appendChild(document.createTextNode(item.before + ' '));
+
+    const inlineWrap = document.createElement('span');
+    inlineWrap.className = 'cloze-inline' + (answers[item.n] ? ' answered' : '');
+
+    const qnum = document.createElement('span');
+    qnum.className = 'cloze-qnum';
+    qnum.textContent = '(' + item.n + ')';
+
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'cloze-input' + (item.wide ? ' wide' : '');
+    inp.placeholder = 'answer...';
+    inp.value = answers[item.n] || '';
+    inp.disabled = isReviewMode;
+    inp.addEventListener('input', ()=>{
+      setAnswer(item.n, inp.value.trim());
+      inlineWrap.classList.toggle('answered', !!inp.value.trim());
+    });
+
+    inlineWrap.appendChild(qnum);
+    inlineWrap.appendChild(inp);
+    li.appendChild(inlineWrap);
+
+    if(item.after) li.appendChild(document.createTextNode(' ' + item.after));
+
+    currentUl.appendChild(li);
+  });
+
+  flushUl();
+  wrapper.appendChild(block);
+
+  // Hàng flag chung — đặt ở CUỐI toàn bộ khối notes, mỗi câu 1 nút flag
+  if(!isReviewMode){
+    const flagRow = document.createElement('div');
+    flagRow.className = 'cloze-flag-row';
+    flagRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line);';
+    (group.items || []).filter(i=>i.n !== undefined).forEach(item=>{
+      const flagWrap = document.createElement('div');
+      flagWrap.style.cssText = 'display:flex; align-items:center; gap:4px;';
+      const lbl = document.createElement('span');
+      lbl.textContent = 'Câu ' + item.n;
+      lbl.style.cssText = 'font-size:12px; color:var(--ink-soft);';
+      const flagBtn = document.createElement('button');
+      flagBtn.className = 'qflag-btn' + (flags[item.n] ? ' on' : '');
+      flagBtn.dataset.q = item.n;
+      flagBtn.textContent = '🚩';
+      flagBtn.addEventListener('click', ()=>{
+        toggleFlag(item.n);
+        flagBtn.classList.toggle('on', !!flags[item.n]);
+        const anyFlagged = (group.items||[]).filter(i=>i.n!==undefined).some(i=>flags[i.n]);
+        block.classList.toggle('has-flag', anyFlagged);
+      });
+      flagWrap.appendChild(lbl);
+      flagWrap.appendChild(flagBtn);
+      flagRow.appendChild(flagWrap);
+    });
+    wrapper.appendChild(flagRow);
+  }
+
+  return wrapper;
+}
+
+
+/* ── Cloze-paragraph renderer ──
+   Dùng cho summary/note completion dạng ĐOẠN VĂN LIỀN MẠCH (không phải bullet),
+   sinh viên gõ trực tiếp vào ô inline trong đoạn — không tách thành từng
+   câu riêng lẻ bên dưới. Cấu trúc group:
+   { type:'cloze-paragraph', passageIndex, title?, instructionsHtml,
+     questions:[{n:23},{n:24},...], html: 'text ... {{23}} ... {{24}} ...' } */
+function renderClozeParagraph(group){
+  const wrapper = document.createElement('div');
+  wrapper.className = 'qgroup';
+
+  if(group.instructionsHtml){
+    const instr = document.createElement('div');
+    instr.className = 'qgroup-instructions';
+    instr.innerHTML = group.instructionsHtml;
+    wrapper.appendChild(instr);
+  }
+
+  const block = document.createElement('div');
+  block.className = 'cloze-block';
+
+  if(group.title){
+    const title = document.createElement('div');
+    title.className = 'cloze-title';
+    title.style.cssText = 'text-align:center; font-weight:700;';
+    title.textContent = group.title;
+    block.appendChild(title);
+  }
+
+  const textDiv = document.createElement('div');
+  textDiv.style.cssText = 'line-height:1.9;';
+  textDiv.innerHTML = (group.html || '').replace(/\{\{(\d+)\}\}/g, (_, n)=>{
+    const val = answers[n] ? escapeAttr(answers[n]) : '';
+    const answered = answers[n] ? ' answered' : '';
+    return `<span class="cloze-inline${answered}" data-qwrap="${n}" id="anchor-${n}">` +
+             `<span class="cloze-qnum">(${n})</span>` +
+             `<input type="text" class="cloze-input" data-q="${n}" value="${val}" placeholder="answer..." autocomplete="off">` +
+           `</span>`;
+  });
+  block.appendChild(textDiv);
+  wrapper.appendChild(block);
+
+  textDiv.querySelectorAll('.cloze-input[data-q]').forEach(inp=>{
+    const n = inp.dataset.q;
+    inp.disabled = isReviewMode;
+    inp.addEventListener('input', ()=>{
+      setAnswer(n, inp.value.trim());
+      inp.closest('.cloze-inline')?.classList.toggle('answered', !!inp.value.trim());
+    });
+  });
+
+  // Hàng flag chung ở cuối, mỗi câu 1 nút — cùng kiểu với notes-completion
+  if(!isReviewMode){
+    const flagRow = document.createElement('div');
+    flagRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line);';
+    (group.questions || []).forEach(q=>{
+      const flagWrap = document.createElement('div');
+      flagWrap.style.cssText = 'display:flex; align-items:center; gap:4px;';
+      const lbl = document.createElement('span');
+      lbl.textContent = 'Câu ' + q.n;
+      lbl.style.cssText = 'font-size:12px; color:var(--ink-soft);';
+      const flagBtn = document.createElement('button');
+      flagBtn.className = 'qflag-btn' + (flags[q.n] ? ' on' : '');
+      flagBtn.dataset.q = q.n;
+      flagBtn.textContent = '🚩';
+      flagBtn.addEventListener('click', ()=>{
+        toggleFlag(q.n);
+        flagBtn.classList.toggle('on', !!flags[q.n]);
+      });
+      flagWrap.appendChild(lbl);
+      flagWrap.appendChild(flagBtn);
+      flagRow.appendChild(flagWrap);
+    });
+    wrapper.appendChild(flagRow);
+  }
+
+  return wrapper;
+}
+
+
+/* ── Summary-completion renderer ──
+   Cấu trúc group:
+   {
+     type: 'summary-completion',
+     passageIndex: 2,
+     instructionsHtml: '<b>Questions 36–40</b><br>Complete the summary using the list of words, <b>A–J</b>, below.',
+     wordbank: [
+       { key:'A', label:'fixed date' }, { key:'B', label:'random collection' }, ...
+     ],
+     summaryTitle: 'The archaeological evidence from Patagonia',  // optional italic title
+     summaryHtml: 'Building remains ... found in {{36}} ........... at the ...',
+     // dùng {{n}} trong summaryHtml để đánh dấu vị trí blank — hiển thị dạng (36)
+     questions: [
+       // mỗi câu render 1 card dropdown chọn từ wordbank
+       { n:36, type:'select', text:'Blank (36) – see summary above' },
+       { n:37, type:'select', text:'Blank (37) – see summary above' },
+       ...
+     ]
+   }
+   Tất cả options của select sẽ tự lấy từ wordbank của group.
+*/
+function renderSummaryCompletion(group){
+  const wrapper = document.createElement('div');
+  wrapper.className = 'qgroup';
+
+  // Instruction bar
+  if(group.instructionsHtml){
+    const instr = document.createElement('div');
+    instr.className = 'qgroup-instructions';
+    instr.innerHTML = group.instructionsHtml;
+    wrapper.appendChild(instr);
+  }
+
+  // Word bank
+  if(group.wordbank && group.wordbank.length){
+    const wb = document.createElement('div');
+    wb.className = 'wordbank';
+    group.wordbank.forEach(w=>{
+      const entry = document.createElement('span');
+      entry.className = 'wordbank-entry';
+      entry.innerHTML = `<b>${w.key}</b>${w.label}`;
+      wb.appendChild(entry);
+    });
+    wrapper.appendChild(wb);
+  }
+
+  // Summary text block với blank inline
+  if(group.summaryHtml){
+    const block = document.createElement('div');
+    block.className = 'summary-block';
+
+    if(group.summaryTitle){
+      block.innerHTML = `<div style="font-style:italic;font-weight:600;margin-bottom:8px;color:var(--navy)">${group.summaryTitle}</div>`;
+    }
+
+    const processedSummary = (group.summaryHtml).replace(/\{\{(\d+)\}\}/g, (_, n)=>{
+      const chosen = answers[n] ? ` <span style="color:var(--navy)">${escapeHtml(answers[n])}</span>` : '';
+      return `<span class="summary-blank" id="anchor-${n}">(${n})${chosen}</span>`;
+    });
+
+    const textDiv = document.createElement('div');
+    textDiv.innerHTML = processedSummary;
+    block.appendChild(textDiv);
+    wrapper.appendChild(block);
+  }
+
+  // Question cards — dropdown chọn từ wordbank
+  const wbOptions = (group.wordbank || []).map(w=>({ key: w.key, label: w.label }));
+  (group.questions || []).forEach(q=>{
+    const qWithOptions = Object.assign({}, q, { type:'select', options: wbOptions });
+    wrapper.appendChild(renderQuestionItem(qWithOptions));
+  });
+
+  return wrapper;
+}
+
+/* ── Checkbox-pair merged renderer ──
+   Gộp 2 câu chọn-2-đáp-án (vd 21-22) thành 1 card duy nhất hiển thị,
+   nhưng vẫn lưu 2 đáp án riêng biệt vào answers["21"] và answers["22"]
+   (dùng chung cơ chế pairKey/handlePairToggle đã có sẵn), nên khi gửi
+   key về Sheet hoặc hiện trên answer sheet vẫn tách đúng mỗi câu 1 đáp án. */
+function renderCheckboxPairGroup(group){
+  const ns = pairQuestionNs(group.pairKey);
+
+  const item = document.createElement('div');
+  item.className = 'qitem';
+  item.id = 'anchor-' + ns[0];
+
+  const num = document.createElement('div');
+  num.className = 'qnum';
+  num.textContent = ns.join('–');
+
+  const body = document.createElement('div');
+  body.className = 'qbody';
+
+  const textEl = document.createElement('div');
+  textEl.className = 'qtext';
+  textEl.textContent = ns.join('–') + '. ' + group.text;
+  body.appendChild(textEl);
+
+  body.appendChild(renderAnswerInput({ type:'checkbox-pair', pairKey: group.pairKey, options: group.options }));
+
+  const flagBtn = document.createElement('button');
+  const anyFlagged = ns.some(n=>flags[n]);
+  flagBtn.className = 'qflag-btn' + (anyFlagged ? ' on' : '');
+  flagBtn.textContent = '🚩';
+  flagBtn.addEventListener('click', ()=>{
+    // Flag chung: bật/tắt cả 2 số câu cùng lúc
+    const turnOn = !ns.some(n=>flags[n]);
+    ns.forEach(n=>{ if(turnOn){ flags[n]=true; } else { delete flags[n]; } });
+    saveProgress();
+    flagBtn.classList.toggle('on', turnOn);
+    renderQMap();
+  });
+
+  item.appendChild(num);
+  item.appendChild(body);
+  item.appendChild(flagBtn);
+
+  // Marker ẩn để goToQuestion(n) của câu thứ 2 trong cặp vẫn scroll đúng vị trí
+  const marker = document.createElement('span');
+  marker.id = 'anchor-' + ns[1];
+  marker.style.cssText = 'position:absolute;';
+  item.appendChild(marker);
+
+  return item;
+}
+
+function renderQuestionItem(q){
+  const item = document.createElement('div');
+  item.className = 'qitem';
+  item.id = 'anchor-' + q.n;
+
+  const num = document.createElement('div');
+  num.className = 'qnum';
+  num.textContent = q.n;
+
+  const body = document.createElement('div');
+  body.className = 'qbody';
+
+  const textEl = document.createElement('div');
+  textEl.className = 'qtext';
+  textEl.textContent = q.n + '. ' + q.text;
+  body.appendChild(textEl);
+
+  body.appendChild(renderAnswerInput(q));
+
+  const flagBtn = document.createElement('button');
+  flagBtn.className = 'qflag-btn';
+  flagBtn.dataset.q = q.n;
+  flagBtn.textContent = '🚩';
+  flagBtn.addEventListener('click', ()=> toggleFlag(q.n));
+
+  item.appendChild(num);
+  item.appendChild(body);
+  item.appendChild(flagBtn);
+
+  refreshQItemState(item, q.n);
+  return item;
+}
+
+function renderAnswerInput(q){
+  if(q.type === 'text'){
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'ans-text';
+    inp.dataset.q = q.n;
+    inp.placeholder = 'Your answer...';
+    inp.value = answers[q.n] || '';
+    inp.disabled = isReviewMode;
+    inp.addEventListener('input', ()=> setAnswer(q.n, inp.value.trim()));
+    return inp;
+  }
+  if(q.type === 'select'){
+    const sel = document.createElement('select');
+    sel.className = 'ans-select';
+    sel.dataset.q = q.n;
+    sel.disabled = isReviewMode;
+    const blank = document.createElement('option');
+    blank.value = ''; blank.textContent = '—';
+    sel.appendChild(blank);
+    (q.options||[]).forEach(o=>{
+      const opt = document.createElement('option');
+      opt.value = o.key; opt.textContent = (o.label && o.label !== o.key) ? o.key + ' — ' + o.label : o.key;
+      sel.appendChild(opt);
+    });
+    sel.value = answers[q.n] || '';
+    sel.addEventListener('change', ()=> setAnswer(q.n, sel.value));
+    return sel;
+  }
+  if(q.type === 'radio'){
+    const wrap = document.createElement('div');
+    wrap.className = 'ans-options';
+    (q.options||[]).forEach(o=>{
+      const lbl = document.createElement('label');
+      lbl.className = 'ans-opt' + (answers[q.n]===o.key ? ' checked' : '');
+      const inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'q'+q.n; inp.value = o.key;
+      inp.checked = answers[q.n]===o.key;
+      inp.disabled = isReviewMode;
+      inp.addEventListener('change', ()=>{
+        setAnswer(q.n, o.key);
+        wrap.querySelectorAll('.ans-opt').forEach(el=>el.classList.remove('checked'));
+        lbl.classList.add('checked');
+      });
+      const span = document.createElement('span');
+      span.textContent = (o.label && o.label !== o.key) ? o.key + '. ' + o.label : o.key;
+      lbl.appendChild(inp); lbl.appendChild(span);
+      wrap.appendChild(lbl);
+    });
+    return wrap;
+  }
+  if(q.type === 'checkbox-pair'){
+    const wrap = document.createElement('div');
+    wrap.className = 'ans-options';
+    const pairKey = q.pairKey;
+    (q.options||[]).forEach(o=>{
+      const lbl = document.createElement('label');
+      const checkedNow = pairValueIncludes(pairKey, o.key);
+      lbl.className = 'ans-opt' + (checkedNow ? ' checked' : '');
+      const inp = document.createElement('input');
+      inp.type = 'checkbox'; inp.value = o.key;
+      inp.checked = checkedNow;
+      inp.disabled = isReviewMode;
+      inp.addEventListener('change', ()=> handlePairToggle(pairKey, q, wrap));
+      const span = document.createElement('span');
+      span.textContent = (o.label && o.label !== o.key) ? o.key + '. ' + o.label : o.key;
+      lbl.appendChild(inp); lbl.appendChild(span);
+      wrap.appendChild(lbl);
+    });
+    return wrap;
+  }
+  return document.createElement('div');
+}
+
+/* checkbox-pair helpers: lưu vào answers[firstNOfPair] dạng array, đồng bộ cả 2 số câu trong pairKey */
+function pairQuestionNs(pairKey){
+  return pairKey.split('-').map(s=>s.trim());
+}
+function pairValueIncludes(pairKey, key){
+  const ns = pairQuestionNs(pairKey);
+  const arr = answers[ns[0]+'-'+ns[1]] || [];
+  return arr.includes(key);
+}
+function handlePairToggle(pairKey, q, wrapEl){
+  const ns = pairQuestionNs(pairKey);
+  const storeKey = ns[0]+'-'+ns[1];
+  let arr = answers[storeKey] || [];
+  const checks = Array.from(wrapEl.querySelectorAll('input[type=checkbox]'));
+  const checked = checks.filter(c=>c.checked).map(c=>c.value);
+  if(checked.length > 2){
+    // giới hạn tối đa 2 — bỏ lựa chọn cũ nhất (lựa chọn đầu tiên trong arr không còn trong checked mới sẽ giữ, ta revert lựa chọn vừa thêm)
+    const lastChecked = checks.find(c => c.checked && !arr.includes(c.value));
+    if(lastChecked) lastChecked.checked = false;
+    arr = arr; // giữ nguyên
+  } else {
+    arr = checked;
+  }
+  answers[storeKey] = arr;
+  wrapEl.querySelectorAll('.ans-opt').forEach(el=>{
+    const cb = el.querySelector('input');
+    el.classList.toggle('checked', cb.checked);
+  });
+  // QUAN TRỌNG: mỗi câu trong cặp (vd 19 & 20) phải lưu ĐÚNG 1 đáp án
+  // riêng của nó — KHÔNG được gán chung 1 chuỗi nối "A,C" vào cả 2 câu,
+  // vì như vậy gradeAnswers() sẽ luôn chấm sai (so sánh "A,C" với đáp án
+  // đúng "A" sẽ không bao giờ khớp) và dữ liệu gửi lên Sheet cũng sai.
+  // Quy ước: arr[0] -> câu có số nhỏ hơn (ns[0]), arr[1] -> câu số lớn hơn (ns[1]).
+  // Thứ tự trong arr theo đúng thứ tự học sinh tick chọn trên UI; để đảm bảo
+  // ổn định, ta sắp xếp lại theo alphabet của key đáp án (A,B,C...) trước khi gán.
+  const sortedArr = [...arr].sort();
+  ns.forEach((n, idx)=>{
+    if(sortedArr[idx]){ answers[n] = sortedArr[idx]; }
+    else { delete answers[n]; }
+  });
+  saveProgress();
+  refreshAllQItemStates();
+  renderQMap();
+  renderSheetGrid();
+}
+
+function setAnswer(n, value){
+  if(value === '' || value == null){ delete answers[n]; }
+  else { answers[n] = value; }
+  saveProgress();
+  refreshQItemStateByN(n);
+  refreshSummaryBlank(n);
+  renderQMap();
+}
+
+// Cập nhật hiển thị đáp án đã chọn trong summary-block (nếu có blank {{n}})
+function refreshSummaryBlank(n){
+  const blankEl = document.querySelector(`.summary-blank#anchor-${n}`);
+  if(!blankEl) return;
+  const chosen = answers[n];
+  // Giữ nguyên text "(n)", thêm/xóa giá trị đã chọn
+  let inner = `(${n})`;
+  if(chosen) inner += ` <span style="color:var(--navy);font-weight:700">${escapeHtml(chosen)}</span>`;
+  blankEl.innerHTML = inner;
+}
+
+function refreshQItemStateByN(n){
+  const el = document.getElementById('anchor-'+n);
+  if(el) refreshQItemState(el, n);
+}
+function refreshAllQItemStates(){
+  document.querySelectorAll('.qitem').forEach(el=>{
+    const n = el.id.replace('anchor-','');
+    refreshQItemState(el, n);
+  });
+}
+function refreshQItemState(el, n){
+  el.classList.toggle('answered', !!answers[n]);
+  el.classList.toggle('flagged', !!flags[n]);
+  const flagBtn = el.querySelector('.qflag-btn');
+  if(flagBtn) flagBtn.classList.toggle('on', !!flags[n]);
+}
+
+function toggleFlag(n){
+  flags[n] = !flags[n];
+  if(!flags[n]) delete flags[n];
+  saveProgress();
+  refreshQItemStateByN(n);
+  renderQMap();
+}
+
+/* ---------- Question Map (sidebar) ---------- */
+function renderQMap(){
+  const map = document.getElementById('qmap');
+  map.innerHTML = '';
+
+  // Chỉ hiển thị các câu thuộc passage đang xem
+  const currentGroups = QUESTION_GROUPS.filter(g => g.passageIndex === currentTab);
+  const currentNs = currentGroups.flatMap(g => g.questions.map(q => q.n));
+
+  let answeredInPassage = 0;
+  currentNs.forEach(n => {
+    const cell = document.createElement('div');
+    cell.className = 'qmap-cell';
+    cell.textContent = n;
+    if(answers[n]){ cell.classList.add('answered'); answeredInPassage++; }
+    if(flags[n]) cell.classList.add('flagged');
+    cell.addEventListener('click', ()=> goToQuestion(n));
+    map.appendChild(cell);
+  });
+
+  // Progress: câu đã làm trong passage này / tổng câu passage này
+  document.getElementById('sb-map-progress').textContent =
+    answeredInPassage + '/' + currentNs.length;
+}
+
+function goToQuestion(n){
+  const groupIdx = QUESTION_GROUPS.findIndex(g => g.questions.some(q=>q.n===n));
+  if(groupIdx === -1) return;
+  const targetTab = QUESTION_GROUPS[groupIdx].passageIndex;
+  if(targetTab !== currentTab) switchTab(targetTab);
+  setTimeout(()=>{
+    const el = document.getElementById('anchor-'+n);
+    if(el){
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.style.boxShadow = '0 0 0 2px var(--gold)';
+      setTimeout(()=> el.style.boxShadow='', 900);
+    }
+  }, targetTab !== currentTab ? 80 : 0);
+  closeFlagsPanel();
+}
+
+/* ============================================================
+   4. TIMER
+   ============================================================ */
+function startTimer(){
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    remainingSeconds--;
+    if(remainingSeconds <= 0){
+      remainingSeconds = 0;
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      autoSubmit();
+      return;
+    }
+    updateTimerDisplay();
+    saveProgress();
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(remainingSeconds/60).toString().padStart(2,'0');
+  const s = (remainingSeconds%60).toString().padStart(2,'0');
+  const el = document.getElementById('sb-timer');
+  el.textContent = m+':'+s;
+  el.classList.toggle('warn', remainingSeconds <= 600 && remainingSeconds > 0);
+}
+
+function autoSubmit(){
+  document.getElementById('overlay-submit').classList.remove('show');
+  showToast('Hết giờ — hệ thống tự động nộp bài...');
+  doSubmit(true);
+}
+
+/* ============================================================
+   5. HIGHLIGHT (4 màu, free-range, không ngắt dòng)
+   ============================================================ */
+let hlActiveColor = null;
+const hlToolbar = document.getElementById('hl-toolbar');
+
+document.querySelectorAll('.hl-swatch').forEach(sw=>{
+  sw.addEventListener('mousedown', e=> e.preventDefault()); // giữ selection
+  sw.addEventListener('click', ()=> applyHighlight(sw.dataset.c));
+});
+document.getElementById('hl-erase').addEventListener('mousedown', e=> e.preventDefault());
+document.getElementById('hl-erase').addEventListener('click', removeHighlight);
+
+function tryShowToolbarFromSelection(){
+  if(isReviewMode) return;
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed || sel.rangeCount===0){ hideToolbar(); return; }
+  const range = sel.getRangeAt(0);
+  const container = document.getElementById('split-container');
+  if(!container.contains(range.commonAncestorContainer)){ hideToolbar(); return; }
+  const rect = range.getBoundingClientRect();
+  if(rect.width===0 && rect.height===0){ hideToolbar(); return; }
+  showToolbarAt(rect);
+}
+
+// Bắt mouseup ở mức document (không chỉ split-container) để không bỏ lỡ
+// trường hợp học sinh kéo chọn rồi thả chuột hơi lệch ra ngoài khung.
+document.addEventListener('mouseup', (e)=>{
+  // bỏ qua nếu vừa click vào chính toolbar (tránh đóng ngay khi đang chọn màu)
+  if(hlToolbar.contains(e.target)) return;
+  setTimeout(tryShowToolbarFromSelection, 5);
+});
+// Hỗ trợ thiết bị cảm ứng (tablet/laptop màn cảm ứng)
+document.addEventListener('touchend', (e)=>{
+  if(hlToolbar.contains(e.target)) return;
+  setTimeout(tryShowToolbarFromSelection, 60);
+});
+
+function showToolbarAt(rect){
+  hlToolbar.classList.add('show');
+  // hl-toolbar dùng position:fixed -> tọa độ phải lấy trực tiếp từ
+  // getBoundingClientRect() (viewport-relative), KHÔNG cộng scrollX/scrollY.
+  const toolbarHeight = 40;
+  const toolbarWidth = 160;
+  let top = rect.top - toolbarHeight - 8;
+  if(top < 8) top = rect.bottom + 8; // nếu sát mép trên, hiện toolbar bên dưới vùng chọn thay vì bị che/lệch
+  let left = rect.left + rect.width/2 - toolbarWidth/2;
+  left = Math.max(8, Math.min(left, window.innerWidth - toolbarWidth - 8));
+  top = Math.min(top, window.innerHeight - toolbarHeight - 8);
+  hlToolbar.style.top = top + 'px';
+  hlToolbar.style.left = left + 'px';
+}
+function hideToolbar(){ hlToolbar.classList.remove('show'); }
+
+function applyHighlight(color){
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount===0) return;
+  const range = sel.getRangeAt(0);
+  if(range.collapsed) return;
+
+  // Nếu vùng chọn đã nằm gọn trong 1 mark cùng màu -> coi như "click lại để tắt"
+  const ancestor = range.commonAncestorContainer;
+  const parentMark = ancestor.nodeType===1 ? ancestor.closest?.('mark') : ancestor.parentElement?.closest?.('mark');
+  if(parentMark && parentMark.classList.contains('hl-'+color) && sel.toString() === parentMark.textContent){
+    unwrapMark(parentMark);
+    sel.removeAllRanges();
+    hideToolbar();
+    saveHighlights();
+    return;
+  }
+
+  wrapRangeWithMark(range, color);
+  sel.removeAllRanges();
+  hideToolbar();
+  saveHighlights();
+}
+
+function removeHighlight(){
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount===0) return;
+  const range = sel.getRangeAt(0);
+  const container = range.commonAncestorContainer;
+  const marks = (container.nodeType===1 ? container : container.parentElement).querySelectorAll?.('mark') || [];
+  // tắt mọi mark giao với selection
+  const allMarks = document.querySelectorAll('#split-container mark');
+  allMarks.forEach(m=>{
+    if(sel.containsNode(m, true) || range.intersectsNode?.(m)){
+      unwrapMark(m);
+    }
+  });
+  sel.removeAllRanges();
+  hideToolbar();
+  saveHighlights();
+}
+
+function unwrapMark(mark){
+  const parent = mark.parentNode;
+  while(mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+  parent.removeChild(mark);
+  parent.normalize();
+}
+
+/* Wrap selection an toàn dùng splitText + insertBefore/appendChild
+   (tránh lỗi cắt text giữa từ do TreeWalker boundary handling) */
+function wrapRangeWithMark(range, color){
+  const startNode = range.startContainer;
+  const endNode = range.endContainer;
+
+  // Trường hợp đơn giản: selection nằm trong 1 text node
+  if(startNode === endNode && startNode.nodeType === 3){
+    // QUAN TRỌNG: Range là "live" — gọi splitText() trên node mà range đang
+    // trỏ vào sẽ khiến trình duyệt tự động cập nhật lại range.startOffset/
+    // endOffset theo cấu trúc DOM mới. Vì vậy phải chụp lại (snapshot) 2 giá
+    // trị offset thành biến thường NGAY TỪ ĐẦU, không được đọc range.xxx sau
+    // khi đã gọi splitText (đây chính là nguyên nhân gây lỗi highlight bị cắt
+    // chỉ còn vài ký tự thay vì toàn bộ vùng đã bôi đen).
+    const startOffset = range.startOffset;
+    const endOffset = range.endOffset;
+    const text = startNode;
+    const after = text.splitText(startOffset);
+    after.splitText(endOffset - startOffset);
+    const mark = document.createElement('mark');
+    mark.className = 'hl-' + color;
+    text.parentNode.insertBefore(mark, after);
+    mark.appendChild(after);
+    return;
+  }
+
+  // Trường hợp selection trải nhiều node: dùng TreeWalker thu thập
+  // các text node nằm trong range, rồi wrap từng đoạn giao nhau.
+  const root = range.commonAncestorContainer.nodeType === 1
+    ? range.commonAncestorContainer
+    : range.commonAncestorContainer.parentNode;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node){
+      return range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes = [];
+  let n;
+  while((n = walker.nextNode())) nodes.push(n);
+
+  // Snapshot toàn bộ offset cần thiết TRƯỚC khi gọi bất kỳ splitText() nào,
+  // vì range là live và sẽ tự cập nhật offset theo DOM mới ngay khi node
+  // bị tách — đọc range.startOffset/endOffset giữa chừng vòng lặp là không an toàn.
+  const rangeStartContainer = range.startContainer;
+  const rangeEndContainer = range.endContainer;
+  const rangeStartOffset = range.startOffset;
+  const rangeEndOffset = range.endOffset;
+
+  const segments = nodes.map(node=>{
+    const start = (node === rangeStartContainer) ? rangeStartOffset : 0;
+    const end = (node === rangeEndContainer) ? rangeEndOffset : node.length;
+    return { node, start, end };
+  });
+
+  segments.forEach(({node, start, end})=>{
+    if(start >= end) return;
+    let target = node;
+    if(end < node.length){ target.splitText(end); }
+    if(start > 0){ target = target.splitText(start); }
+    const mark = document.createElement('mark');
+    mark.className = 'hl-' + color;
+    target.parentNode.insertBefore(mark, target);
+    mark.appendChild(target);
+  });
+}
+
+function saveHighlights(){
+  const passagePanel = document.getElementById('panel-passage');
+  const passageBody = passagePanel?.querySelector('.passage-body');
+  const passageHtml = passageBody?.innerHTML || '';
+
+  // Cập nhật cache in-memory ngay lập tức để switchTab không bị dùng bản cũ
+  if(passagePanel) passageHtmlCache[currentTab] = passagePanel.innerHTML;
+
+  // Lưu vào localStorage để khôi phục khi reload trang
+  let store = JSON.parse(localStorage.getItem(LS_PREFIX+'highlights') || '{}');
+  store[currentTab] = { passage: passageHtml, questionsSnapshotTime: Date.now() };
+  store[currentTab].marksPassage = extractMarksMap(passagePanel);
+  store[currentTab].marksQuestions = extractMarksMap(document.getElementById('panel-questions'));
+  localStorage.setItem(LS_PREFIX+'highlights', JSON.stringify(store));
+}
+
+function extractMarksMap(container){
+  // Lưu danh sách {path, color, text} đơn giản hoá: dùng cách lưu toàn bộ
+  // innerHTML tĩnh phần passage (an toàn vì passage không có input).
+  // Với panel câu hỏi (có input), ta chỉ lưu mark nằm trong .qtext (text tĩnh).
+  const result = [];
+  container.querySelectorAll('mark').forEach((m, idx)=>{
+    result.push({ idx, color: m.className.replace('hl-',''), text: m.textContent });
+  });
+  return result;
+}
+
+/* Khôi phục highlight: đơn giản hoá — vì passage HTML tĩnh, ta lưu/khôi phục
+   trực tiếp bằng cách re-render passage rồi áp lại mark theo text match
+   tuần tự (best-effort). Đây là phương án ổn định cho nội dung tĩnh. */
+function restoreHighlights(){
+  const store = JSON.parse(localStorage.getItem(LS_PREFIX+'highlights') || '{}');
+
+  // Khôi phục highlight cho tab hiện tại
+  const data = store[currentTab];
+  if(data){
+    reapplyMarksByOrder(document.getElementById('panel-passage'), data.marksPassage || []);
+    reapplyMarksByOrder(document.getElementById('panel-questions'), data.marksQuestions || []);
+    // Cập nhật cache sau khi đã re-apply marks
+    const panel = document.getElementById('panel-passage');
+    if(panel) passageHtmlCache[currentTab] = panel.innerHTML;
+  }
+}
+
+function reapplyMarksByOrder(container, marksList){
+  marksList.forEach(item=>{
+    const range = findTextRange(container, item.text);
+    if(range){ wrapRangeWithMark(range, item.color); }
+  });
+}
+
+function findTextRange(container, searchText){
+  if(!searchText) return null;
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while((node = walker.nextNode())){
+    const idx = node.textContent.indexOf(searchText);
+    if(idx !== -1){
+      const range = document.createRange();
+      range.setStart(node, idx);
+      range.setEnd(node, idx + searchText.length);
+      return range;
+    }
+  }
+  return null;
+}
+
+/* ============================================================
+   ⚠️ 6. COPY PROTECTION — KHÓA, KHÔNG ĐƯỢC XÓA/SỬA/BỎ QUA
+   ------------------------------------------------------------
+   AI STUDIO / BẤT KỲ CÔNG CỤ MERGE NÀO: đây là tính năng vận
+   hành bắt buộc của G.EDU — ngăn học sinh copy đáp án từ passage
+   dán sang phần trả lời. TUYỆT ĐỐI không được xóa, comment lại,
+   rút gọn, hay bỏ sót khối này khi xử lý/merge nội dung đề thi.
+   Nếu cần thêm nội dung đề thi, chỉ sửa các biến ở mục "0. CONFIG",
+   "1. PASSAGES & QUESTIONS DATA" và "2. ĐÁP ÁN ĐÚNG" — KHÔNG đụng
+   vào khối COPY PROTECTION này.
+
+   Cơ chế tự bảo vệ: toàn bộ logic nằm trong hàm initCopyProtection()
+   được gọi lại ở NHIỀU điểm chốt (lúc tải trang, lúc vào màn thi,
+   mỗi lần chuyển tab) + có watchdog setInterval tự kiểm tra và tự
+   gắn lại listener nếu phát hiện bị thiếu — phòng trường hợp công
+   cụ merge bên ngoài vô tình xóa mất đoạn code này.
+   ============================================================ */
+function initCopyProtection(){
+  const container = document.getElementById('split-container');
+  if(!container) return;
+  if(container.dataset.copyProtected === '1') return; // đã gắn rồi, tránh gắn trùng
+
+  ['copy','cut','contextmenu'].forEach(evt=>{
+    container.addEventListener(evt, copyProtectionBlockHandler);
+  });
+  document.addEventListener('keydown', copyProtectionKeydownHandler);
+
+  container.dataset.copyProtected = '1';
+}
+
+function copyProtectionBlockHandler(e){
+  const tag = e.target.tagName;
+  if(tag==='INPUT' || tag==='SELECT' || tag==='TEXTAREA') return; // cho phép thao tác bình thường trong field
+  e.preventDefault();
+}
+
+function copyProtectionKeydownHandler(e){
+  const tag = e.target.tagName;
+  if(tag==='INPUT' || tag==='SELECT' || tag==='TEXTAREA') return;
+  const container = document.getElementById('split-container');
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='c'){
+    if(container && container.contains(e.target)) e.preventDefault();
+  }
+}
+
+initCopyProtection();
+
+// Watchdog: kiểm tra định kỳ mỗi 3 giây, nếu vì lý do gì đó cờ
+// dataset.copyProtected bị mất (vd DOM bị render/thay thế lại) thì
+// tự động gắn lại listener ngay lập tức, không cần reload trang.
+setInterval(()=>{
+  const container = document.getElementById('split-container');
+  if(container && container.dataset.copyProtected !== '1'){
+    console.warn('[G.EDU LOCK] Phát hiện tính năng khóa copy bị mất — đã tự động kích hoạt lại.');
+    initCopyProtection();
+  }
+}, 3000);
+
+/* ============================================================
+   7. LOCALSTORAGE — SAVE / RESTORE (2 scenario)
+   ============================================================ */
+function saveProgress(){
+  const data = {
+    name: studentInfo.name,
+    class: studentInfo.class,
+    answers, flags,
+    remainingSeconds,
+    isSubmitted,
+    lastPayload,
+    savedAt: Date.now()
+  };
+  localStorage.setItem(LS_PREFIX+'progress', JSON.stringify(data));
+}
+
+function loadProgressFor(name, cls){
+  const raw = localStorage.getItem(LS_PREFIX+'progress');
+  if(!raw) return null;
+  try{
+    const data = JSON.parse(raw);
+    if(data.name === name && data.class === cls) return data;
+  }catch(e){}
+  return null;
+}
+
+/* ============================================================
+   8. SUBMIT FLOW
+   ============================================================ */
+document.getElementById('btn-submit').addEventListener('click', ()=>{
+  const answeredCount = Object.keys(answers).filter(k=>!k.includes('-')).length;
+  document.getElementById('modal-answered-count').textContent = answeredCount;
+  const unansweredEl = document.getElementById('modal-unanswered-warn');
+  const missing = TOTAL_QUESTIONS - answeredCount;
+  unansweredEl.innerHTML = missing > 0 ? `Còn <b>${missing}</b> câu chưa trả lời.` : '';
+  verifyLockedNotices();
+  document.getElementById('overlay-submit').classList.add('show');
+});
+document.getElementById('btn-cancel-submit').addEventListener('click', ()=>{
+  document.getElementById('overlay-submit').classList.remove('show');
+});
+document.getElementById('btn-confirm-submit').addEventListener('click', ()=>{
+  document.getElementById('overlay-submit').classList.remove('show');
+  doSubmit(false);
+});
+
+function gradeAnswers(){
+  let correctCount = 0;
+  for(let n=1; n<=TOTAL_QUESTIONS; n++){
+    const correct = (CORRECT_ANSWERS[n] || '').toString().trim().toLowerCase();
+    const given = (answers[n] || '').toString().trim().toLowerCase();
+    if(correct && given && correct === given) correctCount++;
+  }
+  return correctCount;
+}
+
+function normalizeAnswersForSubmission(){
+  // chuyển answers (có thể chứa key dạng "19-20" mảng) thành object phẳng numeric keys
+  const out = {};
+  for(let n=1; n<=TOTAL_QUESTIONS; n++){
+    out[n] = answers[n] || '';
+  }
+  return out;
+}
+
+function doSubmit(isAuto){
+  if(isSubmitted) return;
+  isSubmitted = true;
+  if(timerInterval) clearInterval(timerInterval);
+
+  const correctCount = gradeAnswers();
+  const payload = {
+    test_name: TEST_NAME,
+    name: studentInfo.name,
+    cls: studentInfo.class,
+    totalScore: correctCount,
+    timestamp: new Date().toISOString(),
+    answers: normalizeAnswersForSubmission()
+  };
+  lastPayload = payload;
+  saveProgress();
+  sendToSheet(payload);
+  showResultScreen(correctCount);
+}
+
+/* ---------- GAS submission (GET, fetch primary + Image fallback) ---------- */
+function sendToSheet(payload){
+  const queryParams = new URLSearchParams();
+  queryParams.append('test_name', payload.test_name);
+  queryParams.append('name', payload.name);
+  queryParams.append('cls', payload.cls);
+  queryParams.append('totalScore', payload.totalScore);
+  queryParams.append('timestamp', payload.timestamp);
+  queryParams.append('answers', JSON.stringify(payload.answers));
+  const finalUrl = `${GAS_URL}?${queryParams.toString()}`;
+
+  fetch(finalUrl, { method:'GET', mode:'no-cors', keepalive:true })
+    .then(()=> console.log('Đã gửi dữ liệu qua Fetch GET'))
+    .catch((err)=>{
+      console.error('Lỗi Fetch GET, fallback Image beacon:', err);
+      try{ const img = new Image(); img.src = finalUrl; }catch(e){ console.error('Lỗi Image beacon:', e); }
+    });
+}
+
+/* ============================================================
+   9. RESULT / ANSWER SHEET / REVIEW SCREENS
+   ============================================================ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showResultScreen(correctCount){
+  document.getElementById('result-score').textContent = correctCount + '/' + TOTAL_QUESTIONS;
+  document.getElementById('result-band').textContent = computeBandScore(correctCount);
+  document.getElementById('result-name').textContent = studentInfo.name;
+  document.getElementById('result-test-name').textContent = TEST_LABEL;
+  document.getElementById('sheet-name').textContent = studentInfo.name;
+  document.getElementById('sheet-class').textContent = studentInfo.class;
+  showScreen('screen-result');
+  verifyLockedNotices();
+}
+
+/* Band Score ước tính theo thang quy đổi IELTS Academic Reading chuẩn (40 câu).
+   TODO[AI STUDIO]: có thể tinh chỉnh bảng quy đổi nếu đề có thang điểm riêng. */
+function computeBandScore(correct){
+  // Bảng quy đổi IELTS Academic Reading chuẩn (40 câu)
+  const table = [
+    [39,40,9.0],[37,38,8.5],[35,36,8.0],[33,34,7.5],[30,32,7.0],
+    [27,29,6.5],[23,26,6.0],[20,22,5.5],[16,19,5.0],[13,15,4.5],
+    [10,12,4.0],[7,9,3.5],[5,6,3.0],[3,4,2.5]
+  ];
+  for(const [min,max,band] of table){
+    if(correct >= min && correct <= max) return band.toFixed(1);
+  }
+  return correct <= 2 ? '2.0' : '—';
+}
+
+document.getElementById('btn-go-sheet').addEventListener('click', ()=>{
+  renderSheetGrid();
+  showScreen('screen-sheet');
+  verifyLockedNotices();
+});
+
+function renderSheetGrid(){
+  const grid = document.getElementById('sheet-grid');
+  grid.innerHTML = '';
+  for(let n=1; n<=TOTAL_QUESTIONS; n++){
+    const cell = document.createElement('div');
+    cell.className = 'sheet-cell';
+    const val = answers[n];
+    cell.innerHTML = `<div class="n">Câu ${n}</div><div class="v ${val?'':'empty'}">${val ? escapeHtml(val) : 'Bỏ trống'}</div>`;
+    grid.appendChild(cell);
+  }
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.getElementById('btn-go-review').addEventListener('click', ()=>{
+  enterReviewMode();
+});
+
+function enterReviewMode(){
+  isReviewMode = true;
+  document.getElementById('review-banner').classList.add('show');
+  document.getElementById('split-container').classList.add('locked-select');
+  document.getElementById('btn-submit').style.display = 'none';
+  renderPassage();
+  renderQuestions();
+  restoreHighlights();
+  showScreen('screen-exam');
+}
+
+document.getElementById('btn-back-to-result').addEventListener('click', ()=>{
+  showScreen('screen-result');
+});
+
+/* ============================================================
+   10. FLAGGED QUESTIONS PANEL
+   ============================================================ */
+document.getElementById('btn-open-flags').addEventListener('click', renderFlagsPanel);
+document.getElementById('btn-close-flags').addEventListener('click', closeFlagsPanel);
+function closeFlagsPanel(){ document.getElementById('overlay-flags').classList.remove('show'); }
+
+function renderFlagsPanel(){
+  const body = document.getElementById('flagpanel-body');
+  const flaggedNs = Object.keys(flags).filter(n=>flags[n]).map(Number).sort((a,b)=>a-b);
+  if(flaggedNs.length === 0){
+    body.innerHTML = `<div class="flagpanel-empty">${LOCKED_NOTICES['flagpanel-empty']}</div>`;
+  } else {
+    body.innerHTML = '';
+    flaggedNs.forEach(n=>{
+      const row = document.createElement('div');
+      row.className = 'flagitem';
+      const ans = answers[n];
+      row.innerHTML = `
+        <div class="flagitem-left">
+          <div class="flagitem-num">${n}</div>
+          <div class="flagitem-ans ${ans?'':'empty'}">${ans ? 'Đã trả lời: '+escapeHtml(ans) : 'Chưa trả lời'}</div>
+        </div>
+        <div class="flagitem-go">Đi tới →</div>`;
+      row.addEventListener('click', ()=> goToQuestion(n));
+      body.appendChild(row);
+    });
+  }
+  document.getElementById('overlay-flags').classList.add('show');
+}
+
+/* ============================================================
+   11. RESIZER (split panel)
+   ============================================================ */
+const resizer = document.getElementById('resizer');
+const splitContainer = document.getElementById('split-container');
+const panelLeft = document.getElementById('panel-passage');
+const panelRight = document.getElementById('panel-questions');
+let isResizing = false;
+
+resizer.addEventListener('mousedown', (e)=>{
+  isResizing = true;
+  resizer.classList.add('active');
+  document.body.style.userSelect = 'none';
+});
+document.addEventListener('mousemove', (e)=>{
+  if(!isResizing) return;
+  const containerRect = splitContainer.getBoundingClientRect();
+  let leftWidthPct = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+  leftWidthPct = Math.max(25, Math.min(75, leftWidthPct));
+  panelLeft.style.width = leftWidthPct + '%';
+  panelRight.style.width = (100 - leftWidthPct) + '%';
+  localStorage.setItem(LS_PREFIX+'splitpos', leftWidthPct);
+});
+document.addEventListener('mouseup', ()=>{
+  if(isResizing){
+    isResizing = false;
+    resizer.classList.remove('active');
+    document.body.style.userSelect = '';
+  }
+});
+function restoreSplitPos(){
+  const saved = localStorage.getItem(LS_PREFIX+'splitpos');
+  if(saved){
+    panelLeft.style.width = saved + '%';
+    panelRight.style.width = (100 - parseFloat(saved)) + '%';
+  }
+}
+
+/* ============================================================
+   12. TOAST
+   ============================================================ */
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 3200);
+}
+
+/* ============================================================
+   13. LOGIN / BOOTSTRAP
+   ============================================================ */
+document.getElementById('btn-start').addEventListener('click', attemptLogin);
+document.getElementById('input-class').addEventListener('keydown', (e)=>{ if(e.key==='Enter') attemptLogin(); });
+
+function attemptLogin(){
+  const nameInp = document.getElementById('input-name');
+  const classInp = document.getElementById('input-class');
+  const name = nameInp.value.trim().toUpperCase();
+  const cls = classInp.value.trim().toUpperCase();
+  const errEl = document.getElementById('login-error');
+
+  if(!name || !cls){
+    errEl.textContent = 'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  studentInfo = { name, class: cls };
+
+  document.getElementById('sb-student-name').textContent = name;
+  document.getElementById('sb-student-class').textContent = cls;
+
+  const existing = loadProgressFor(name, cls);
+  if(existing && existing.isSubmitted){
+    // Scenario 2: đã nộp -> khôi phục thẳng kết quả
+    answers = existing.answers || {};
+    flags = existing.flags || {};
+    isSubmitted = true;
+    lastPayload = existing.lastPayload;
+    bootstrapExamUI(false);
+    const correctCount = existing.lastPayload ? existing.lastPayload.totalScore : gradeAnswers();
+    showResultScreen(correctCount);
+    return;
+  }
+
+  if(existing && !existing.isSubmitted){
+    // Scenario 1: chưa nộp -> khôi phục bài làm dở
+    answers = existing.answers || {};
+    flags = existing.flags || {};
+    remainingSeconds = typeof existing.remainingSeconds === 'number' ? existing.remainingSeconds : DURATION_MIN*60;
+    showToast('Đã khôi phục bài làm trước đó.');
+  } else {
+    answers = {}; flags = {};
+    remainingSeconds = DURATION_MIN * 60;
+  }
+
+  bootstrapExamUI(true);
+}
+
+function bootstrapExamUI(startTimerNow){
+  showScreen('screen-exam');
+  renderTabs();
+  renderPassage();
+  renderQuestions();
+  renderQMap();
+  restoreSplitPos();
+  restoreHighlights();
+  if(startTimerNow) startTimer();
+  saveProgress();
+  verifyLockedNotices();
+  initCopyProtection();
+}
+
+/* Lưu thời gian còn lại ngay khi học sinh đóng tab / reload trang —
+   tránh mất vài giây do setInterval chưa kịp save ở giây cuối cùng.
+   Dùng synchronous localStorage.setItem trong beforeunload là an toàn. */
+window.addEventListener('beforeunload', ()=>{
+  if(!isSubmitted && studentInfo.name){
+    saveProgress();
+  }
+});
+
+/* fix tỉ lệ màn hình: đảm bảo nút Nộp bài luôn trong viewport bằng flex column
+   + media query (max-height:720px) đã xử lý ở CSS. Không cần JS bổ sung trừ khi
+   cần test thực tế trên thiết bị cụ thể. */
+</script>
+</body>
+</html>
